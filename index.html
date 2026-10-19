@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета: Claude для фінансового відділу TAS Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* =========================================================
+     НАЛАШТУВАННЯ: вставте сюди URL веб-застосунку Apps Script
+     (інструкція — у файлі README.md)
+     ========================================================= */
+  window.SURVEY_CONFIG = {
+    endpoint: "https://script.google.com/macros/s/AKfycbwS-KWTFn7lyYPsHZ69NTOHil1BfdeK0RjCIUopvOAws6RFm9OJfPnYkv1Qpn068HRO/exec",
+    formId: "tas-claude-finance-survey-2026"
+  };
+</script>
+<style>
+  :root {
+    --purple-50: #F5EEFF; --purple-100: #E8D1FF;
+    --purple-500: #9464FF; --purple-600: #8D59FF; --purple-700: #7644E0;
+    --yellow-100: #F4F19C; --mint-100: #E3FEC9; --sky-100: #C8F0FF; --lilac-100: #E8D1FF;
+    --ink-900: #212121; --ink-700: #43434D; --ink-500: #6B6B76; --ink-300: #9A9AA5; --ink-200: #D7D7E0;
+    --surface-tint: #F8F8FB; --white: #FFFFFF; --error: #D93A3A;
+    --radius-md: 12px; --radius-lg: 16px; --radius-xl: 20px; --radius-2xl: 24px; --radius-pill: 999px;
+    --shadow-xs: 0 1px 2px rgba(23,24,60,.04);
+    --shadow-focus: 0 0 0 4px rgba(141,89,255,.25);
+    --ease: cubic-bezier(.4,0,.2,1);
+    --font-sans: "Golos Text", -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--white); color: var(--ink-900);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  [hidden] { display: none !important; }
+
+  .progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 50; background: var(--ink-200); }
+  .progress > span { display: block; height: 100%; width: 0; background: var(--purple-600); transition: width .25s var(--ease); }
+
+  .hero { padding: 56px 16px 48px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .logo { display: block; height: 36px; width: auto; margin: 0 0 48px; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: 500; line-height: 1.4;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    background: var(--lilac-100); margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 56px); font-weight: 800; line-height: 1.12; letter-spacing: -.01em;
+    margin: 0 0 20px; max-width: 760px; text-wrap: balance;
+  }
+  .accent { color: var(--purple-600); }
+  .lead { color: var(--ink-500); font-size: 18px; line-height: 1.5; max-width: 660px; margin: 0 0 32px; text-wrap: pretty; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .fact { border-radius: var(--radius-xl); padding: 16px 20px; min-width: 150px; background: var(--lilac-100); }
+  .fact:nth-child(4n+2) { background: var(--yellow-100); }
+  .fact:nth-child(4n+3) { background: var(--mint-100); }
+  .fact:nth-child(4n+4) { background: var(--sky-100); }
+  .fact b { display: block; font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+  .fact span { font-size: 14px; color: var(--ink-700); }
+
+  main { padding: 0 16px 96px; }
+  .section { background: var(--surface-tint); border-radius: var(--radius-2xl); padding: 48px; margin-bottom: 24px; }
+  .section-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .section-num {
+    font-size: 14px; font-weight: 700; color: var(--white); background: var(--ink-900);
+    border-radius: var(--radius-pill); padding: 4px 12px; flex: none; line-height: 1.3;
+  }
+  h2 { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; margin: 0; text-wrap: balance; }
+  h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+  .section-desc { color: var(--ink-500); margin: 8px 0; text-wrap: pretty; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .card { background: var(--white); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-xs); }
+  .card ul { margin: 8px 0 0; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+
+  .lessons { display: grid; gap: 8px; margin-top: 24px; counter-reset: l; }
+  .lesson {
+    display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+    background: var(--white); border-radius: var(--radius-lg); padding: 16px 20px; box-shadow: var(--shadow-xs);
+  }
+  .lesson .no {
+    width: 36px; height: 36px; border-radius: var(--radius-pill); display: grid; place-items: center;
+    background: var(--purple-50); color: var(--purple-700); font-weight: 700; font-size: 15px;
+  }
+  .lesson b { display: block; font-size: 16px; }
+  .lesson span { font-size: 14px; color: var(--ink-500); }
+
+  .q { padding: 24px 0 4px; border-top: 1px solid var(--ink-200); margin-top: 20px; }
+  .section-desc + .q, .section-head + .q { border-top: none; margin-top: 4px; }
+  .q-title { font-weight: 600; font-size: 18px; line-height: 1.45; margin: 0 0 14px; }
+  .q-title .n { color: var(--purple-600); font-weight: 600; margin-right: 8px; }
+  .q-hint { font-size: 14px; color: var(--ink-500); margin: -8px 0 14px; }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .92em;
+    background: var(--purple-50); color: var(--ink-900); padding: 1px 6px; border-radius: 6px; white-space: nowrap;
+  }
+  .req { color: var(--purple-600); margin-left: 4px; }
+
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px; border: 1px solid transparent; border-radius: var(--radius-lg);
+    background: var(--white); box-shadow: var(--shadow-xs); cursor: pointer;
+    transition: border-color .12s var(--ease), background .12s var(--ease);
+  }
+  .opt:hover { border-color: var(--ink-200); }
+  .opt:has(input:checked) { border-color: var(--purple-600); background: var(--purple-50); }
+  .opt input { accent-color: var(--purple-600); width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+  .opt.idk { color: var(--ink-500); }
+  .opt-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .opt-body code { white-space: normal; }
+
+  label.field { display: block; font-weight: 600; margin: 0 0 6px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  input[type=text] {
+    width: 100%; font: inherit; color: var(--ink-900);
+    background: var(--white); border: 1px solid var(--ink-200); border-radius: var(--radius-md);
+    padding: 12px 16px; outline: none; transition: border-color .12s var(--ease), box-shadow .12s var(--ease);
+  }
+  textarea { width: 100%; min-height: 120px; resize: vertical; font: inherit; color: var(--ink-900); background: var(--white); border: 1px solid var(--ink-200); border-radius: var(--radius-md); padding: 12px 16px; outline: none; transition: border-color .12s var(--ease), box-shadow .12s var(--ease); }
+  textarea:focus { border-color: var(--purple-600); box-shadow: var(--shadow-focus); }
+  .invalid textarea { border-color: var(--error); }
+  input[type=text]:focus { border-color: var(--purple-600); box-shadow: var(--shadow-focus); }
+  input::placeholder { color: var(--ink-300); }
+
+  .invalid .q-title, .invalid label.field { color: var(--error); }
+  .invalid input[type=text] { border-color: var(--error); }
+  .err-msg { color: var(--error); font-size: 14px; margin-top: 8px; display: none; }
+  .invalid .err-msg { display: block; }
+
+  .submit-card {
+    background: var(--purple-600); color: var(--white); border-radius: var(--radius-2xl);
+    padding: 48px; position: relative; overflow: hidden;
+  }
+  .submit-card h2 { margin-bottom: 8px; }
+  .submit-card p { margin: 0 0 24px; max-width: 560px; }
+  .submit-card .fields label.field { color: var(--white); }
+  .submit-card .invalid label.field, .submit-card .err-msg { color: #FFE3E3; }
+
+  .nav { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--ink-900); color: var(--white); font: inherit; font-weight: 600; font-size: 16px; line-height: 1;
+    border: none; border-radius: var(--radius-pill); padding: 18px 32px; cursor: pointer; text-decoration: none;
+    transition: background .2s var(--ease), opacity .2s var(--ease);
+  }
+  .btn:hover { background: #000; }
+  .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.ghost { background: transparent; color: var(--ink-900); border: 1px solid var(--ink-200); }
+  .btn.ghost:hover { border-color: var(--ink-900); background: transparent; }
+  .step-info { color: var(--ink-500); font-size: 14px; margin-left: auto; }
+  .form-error { color: var(--error); margin-top: 16px; font-size: 15px; display: none; }
+  .submit-card .form-error { color: var(--white); }
+
+  .done { text-align: left; }
+  .done .section { padding: 56px 48px; }
+
+  @media (max-width: 720px) {
+    .hero { padding: 40px 16px 32px; }
+    .logo { margin-bottom: 32px; }
+    .section, .submit-card { padding: 28px 20px; border-radius: var(--radius-xl); }
+    .two-col, .fields { grid-template-columns: 1fr; }
+    .fact { min-width: calc(50% - 6px); flex: 1; }
+    .q-title { font-size: 17px; }
+    .step-info { margin-left: 0; width: 100%; }
+  }
+</style>
+<style>
+  .prep { display: grid; gap: 8px; margin-top: 24px; }
+  .prep-item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; background: var(--white); border-radius: var(--radius-lg); padding: 16px 20px; box-shadow: var(--shadow-xs); }
+  .prep-item .ic { width: 36px; height: 36px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--mint-100); font-weight: 700; font-size: 15px; color: var(--ink-900); }
+  .prep-item b { display: block; font-size: 16px; }
+  .prep-item span { font-size: 14px; color: var(--ink-500); }
+  .module-tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--purple-700); background: var(--purple-50); border-radius: var(--radius-pill); padding: 2px 10px; margin-bottom: 4px; }
+  .lesson .dur { font-size: 13px; color: var(--ink-300); margin-left: 6px; font-weight: 500; }
+  .notice { margin-top: 24px; background: var(--yellow-100); border-radius: var(--radius-xl); padding: 24px; }
+  .notice h3 { margin-bottom: 6px; }
+  .notice p { margin: 0 0 14px; color: var(--ink-700); }
+  .it-text { background: var(--white); border-radius: var(--radius-md); padding: 16px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; color: var(--ink-700); margin: 0 0 14px; border: 1px solid var(--ink-200); }
+  .btn.small { padding: 12px 22px; font-size: 15px; }
+  .copy-ok { margin-left: 12px; font-size: 14px; color: var(--ink-700); }
+</style></head>
+<body>
+
+<div class="progress" hidden><span id="bar"></span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 200 57" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DAN.IT Education">
+      <path d="M56.3397 56.0376H51.4883V47.3594H56.3397V48.3603H52.6541V51.045H56.1983V52.0341H52.6541V55.0249H56.3397V56.0376Z" fill="#3F404B"/>
+      <path d="M68.42 51.6005C68.42 52.0126 68.3847 52.4129 68.3258 52.7897C68.267 53.1665 68.161 53.5198 68.0197 53.8495C67.8784 54.1792 67.7017 54.4736 67.478 54.7444C67.2543 55.0152 66.9834 55.239 66.6655 55.4274C66.3476 55.6158 65.9708 55.7688 65.5469 55.863C65.123 55.969 64.6402 56.0161 64.0986 56.0161H62.2734V47.3379H64.4754C65.8059 47.3379 66.795 47.6912 67.4544 48.3859C68.1138 49.0806 68.4318 50.1521 68.4318 51.5769L68.42 51.6005ZM67.1954 51.6829C67.1954 51.0706 67.1365 50.5525 67.0305 50.1286C66.9128 49.7047 66.7479 49.3632 66.5124 49.1041C66.2769 48.8451 65.9943 48.6567 65.6411 48.539C65.2878 48.4212 64.8875 48.3623 64.4165 48.3623H63.4156V55.0152H64.287C66.2299 55.0152 67.1954 53.9084 67.1954 51.6947V51.6829Z" fill="#3F404B"/>
+      <path d="M79.9386 53.0113C79.9386 53.4824 79.8679 53.918 79.7384 54.3066C79.6089 54.6952 79.4087 55.0249 79.1497 55.2957C78.8906 55.5665 78.5844 55.7785 78.2076 55.9316C77.8426 56.0846 77.4069 56.1553 76.9242 56.1553C76.3943 56.1553 75.9468 56.0846 75.57 55.9433C75.205 55.802 74.8989 55.6019 74.6634 55.3428C74.4279 55.0838 74.263 54.7776 74.157 54.4126C74.051 54.0476 73.9922 53.6472 73.9922 53.1998V47.3711H75.1579V53.1173C75.1579 53.4588 75.1933 53.7532 75.2521 54.0122C75.311 54.2713 75.4169 54.4832 75.5582 54.6598C75.6995 54.8365 75.888 54.966 76.1117 55.0484C76.3472 55.1309 76.618 55.178 76.9477 55.178C77.56 55.178 78.0192 55.0013 78.3136 54.6363C78.608 54.2713 78.7493 53.765 78.7493 53.1056V47.3829H79.915V53.0349L79.9386 53.0113Z" fill="#3F404B"/>
+      <path d="M91.4539 55.7142C90.771 56.0086 90.0528 56.1499 89.3109 56.1499C88.1099 56.1499 87.1796 55.7849 86.532 55.0548C85.8843 54.3248 85.5664 53.2414 85.5664 51.8049C85.5664 51.1102 85.6607 50.4861 85.8373 49.9209C86.0139 49.3557 86.2729 48.8847 86.6026 48.4961C86.9323 48.1075 87.3327 47.8014 87.8037 47.5894C88.2747 47.3775 88.8046 47.2715 89.3816 47.2715C89.7819 47.2715 90.147 47.3068 90.4884 47.3775C90.8299 47.4481 91.1596 47.5541 91.4657 47.6954V48.8611C91.1596 48.6845 90.8299 48.555 90.5002 48.4608C90.1705 48.3666 89.8054 48.3195 89.4169 48.3195C89.0283 48.3195 88.6515 48.4019 88.3336 48.5432C88.0157 48.6963 87.733 48.92 87.5093 49.2026C87.2856 49.497 87.109 49.8502 86.9912 50.2624C86.8735 50.6745 86.8028 51.1572 86.8028 51.6871C86.8028 52.8175 87.0265 53.6536 87.474 54.2305C87.9214 54.7957 88.5809 55.0901 89.4404 55.0901C89.8055 55.0901 90.1587 55.043 90.4884 54.9606C90.8181 54.8782 91.1478 54.7486 91.4539 54.5956V55.7142Z" fill="#3F404B"/>
+      <path d="M103.991 56.0376H102.732L102.143 54.1418H98.5867L97.9862 56.0376H96.7852L99.6229 47.3594H101.213L104.003 56.0376H103.991ZM101.801 53.0938L100.365 48.4544L98.9164 53.0938H101.801Z" fill="#3F404B"/>
+      <path d="M114.251 48.372H111.731V56.0376H110.553V48.372H108.021V47.3594H114.251V48.372Z" fill="#3F404B"/>
+      <path d="M121.951 48.3603H119.984V47.3594H125.083V48.3603H123.117V55.0249H125.083V56.0376H119.984V55.0249H121.951V48.3603Z" fill="#3F404B"/>
+      <path d="M137.02 51.648C137.02 52.4251 136.926 53.0964 136.749 53.6616C136.573 54.2268 136.325 54.6977 136.019 55.0628C135.713 55.4278 135.348 55.7104 134.936 55.887C134.524 56.0636 134.088 56.1579 133.641 56.1579C133.087 56.1579 132.616 56.0636 132.204 55.8517C131.792 55.6515 131.462 55.3572 131.191 54.9804C130.92 54.6036 130.72 54.1325 130.591 53.5909C130.461 53.0492 130.391 52.4252 130.391 51.7422C130.391 50.9768 130.485 50.3056 130.661 49.7404C130.838 49.1752 131.085 48.7042 131.392 48.3392C131.698 47.9624 132.051 47.6916 132.463 47.515C132.875 47.3384 133.299 47.2441 133.758 47.2441C134.312 47.2441 134.783 47.3501 135.195 47.5503C135.595 47.7505 135.937 48.0448 136.207 48.4216C136.478 48.7984 136.679 49.2577 136.808 49.7993C136.938 50.341 137.008 50.9533 137.008 51.6362L137.02 51.648ZM135.819 51.7304C135.819 51.2241 135.784 50.7531 135.701 50.3292C135.631 49.9053 135.501 49.5403 135.336 49.2341C135.171 48.928 134.948 48.6925 134.677 48.5276C134.406 48.3628 134.088 48.2804 133.711 48.2804C133.334 48.2804 133.028 48.3745 132.769 48.5512C132.51 48.7278 132.286 48.9751 132.122 49.2812C131.957 49.5874 131.827 49.9524 131.745 50.3645C131.662 50.7766 131.615 51.2123 131.615 51.6833C131.615 52.2014 131.651 52.6607 131.733 53.0846C131.815 53.5085 131.933 53.8735 132.098 54.1679C132.263 54.474 132.487 54.7095 132.746 54.8744C133.016 55.0392 133.334 55.1216 133.699 55.1216C134.064 55.1216 134.382 55.0274 134.641 54.8508C134.901 54.6742 135.124 54.4269 135.301 54.1208C135.477 53.8146 135.595 53.4496 135.678 53.0374C135.76 52.6253 135.807 52.1896 135.807 51.7186L135.819 51.7304Z" fill="#3F404B"/>
+      <path d="M148.446 56.0376H146.927L144.442 50.6328L143.724 48.8901V56.0376H142.641V47.3594H144.136L146.503 52.4815L147.362 54.4715V47.3594H148.446V56.0376Z" fill="#3F404B"/>
+      <path d="M69.8694 16.9986L73.4254 25.5944H66.2897L64.9238 28.8678H74.9562L79.101 38.7H83.3635L71.9653 11.9824L69.8694 16.9986Z" fill="#3F404B"/>
+      <path d="M30.3261 7.48047H17.668V38.6961H21.7068V10.7539H29.4548C37.0968 10.7539 40.9119 14.5808 40.9119 22.2346C40.9119 31.0188 37.085 35.4226 29.4548 35.4226H24.9803V38.6961H30.3261C40.0759 38.6961 44.9507 33.2089 44.9507 22.2346C44.9507 12.4024 40.0759 7.48047 30.3261 7.48047Z" fill="#3F404B"/>
+      <path d="M94.7617 7.48047V38.6961H98.518V13.7683L117.335 38.6961H121.303V37.2478L98.7417 7.48047H94.7617Z" fill="#3F404B"/>
+      <path d="M117.541 26.8975L121.297 31.7724V7.48047H117.541V26.8975Z" fill="#3F404B"/>
+      <path d="M148.182 7.48047H144.367V38.6961H148.182V7.48047Z" fill="#3F404B"/>
+      <path d="M156.975 7.48047V11.2956H168.538V38.6961H172.353V11.2956H183.928V7.48047H156.975Z" fill="#3F404B"/>
+      <path d="M0 46.1699V0H8.25432V3.65027H3.65031V42.5079H8.25432V46.1581L3.85046 46.1699H0Z" fill="url(#lg0)"/>
+      <path d="M191.734 42.5079H196.338V3.65027H191.734V0H196.456H200V46.1582H191.734V42.5079Z" fill="url(#lg1)"/>
+      <path d="M52.3281 38.6902H56.5083L70.0496 7.47461H65.575L52.3281 38.6902Z" fill="url(#lg2)"/>
+      <path d="M134.62 34.8672H130.805V38.6823H134.62V34.8672Z" fill="url(#lg3)"/>
+      <defs>
+        <linearGradient id="lg0" x1="4.13" y1="50.52" x2="4.13" y2="0.92" gradientUnits="userSpaceOnUse"><stop stop-color="#5046C7"/><stop offset="1" stop-color="#1ECDAA"/></linearGradient>
+        <linearGradient id="lg1" x1="195.86" y1="50.51" x2="195.86" y2="0.92" gradientUnits="userSpaceOnUse"><stop stop-color="#5046C7"/><stop offset="1" stop-color="#1ECDAA"/></linearGradient>
+        <linearGradient id="lg2" x1="61.19" y1="50.51" x2="61.19" y2="0.93" gradientUnits="userSpaceOnUse"><stop stop-color="#5046C7"/><stop offset="1" stop-color="#1ECDAA"/></linearGradient>
+        <linearGradient id="lg3" x1="132.71" y1="50.51" x2="132.71" y2="0.93" gradientUnits="userSpaceOnUse"><stop stop-color="#5046C7"/><stop offset="1" stop-color="#1ECDAA"/></linearGradient>
+      </defs>
+    </svg>
+
+    <div id="heroIntro">
+      <div class="tag">DAN.IT Education · TAS Group · онлайн</div>
+      <h1>Claude для <span class="accent">фінансового відділу</span></h1>
+      <p class="lead">Перед стартом навчання просимо заповнити коротку анкету. Вона допоможе налаштувати програму під ваш рівень і підібрати кейси з ваших реальних фінансових задач.</p>
+      <div class="facts">
+        <div class="fact"><b>8</b><span>онлайн-занять</span></div>
+        <div class="fact"><b>15,5 год</b><span>загальна тривалість</span></div>
+        <div class="fact"><b>Power BI</b><span>Python і Claude Code</span></div>
+        <div class="fact"><b>Ваші дані</b><span>практика на реальних кейсах</span></div>
+      </div>
+      <a class="btn" href="#start">Заповнити анкету ↓</a>
+    </div>
+
+    <div id="heroTest" hidden>
+      <div class="tag">Анкета · Claude для фінансового відділу</div>
+      <h1 id="testTitle">Про вас</h1>
+      <p class="lead" id="testLead"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div id="introView">
+
+      <section class="section">
+        <h2>Про програму</h2>
+        <p class="section-desc">Поглиблена програма для фінансового відділу: від базових навичок роботи з Claude до консолідації звітності холдингу, роботи з даними в Power BI та Python, делегування задач через Claude Code і відповідального використання AI у фінансових процесах.</p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Формат</h3>
+            <ul>
+              <li>8 занять, загальний обсяг — 15,5 години</li>
+              <li>живі онлайн-зустрічі з практичною роботою</li>
+              <li>робота на реальних даних і кейсах учасників</li>
+              <li>кожен наступний модуль спирається на навички попереднього</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Ви навчитеся</h3>
+            <ul>
+              <li>ставити задачі Claude так, щоб отримувати точний результат</li>
+              <li>консолідувати звітність і готувати management summary</li>
+              <li>будувати моделі й звіти Power BI разом з Claude</li>
+              <li>автоматизувати регулярну звітність і безпечно працювати з даними</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Програма навчання</h2>
+        <p class="section-desc">4 модулі, 8 занять. Практика на кожному занятті — на ваших задачах або на навчальних даних холдингу.</p>
+        <div class="lessons" id="lessons"></div>
+      </section>
+
+      <section class="section">
+        <h2>Що знадобиться для навчання</h2>
+        <p class="section-desc">Для перших двох занять достатньо доступу до Claude. <b>Починаючи із заняття 3</b> на вашому робочому комп'ютері мають бути встановлені:</p>
+        <div class="prep">
+          <div class="prep-item"><div class="ic">1</div><div><b>Claude Pro і застосунок Claude Desktop</b><span>платний тариф (Pro або корпоративний) з вкладками Chat і Code</span></div></div>
+          <div class="prep-item"><div class="ic">2</div><div><b>Python з бібліотеками</b><span>pandas, matplotlib, mcp, httpx — для аналізу даних, Python-візуалів і власних MCP-серверів</span></div></div>
+          <div class="prep-item"><div class="ic">3</div><div><b>Node.js (версія LTS) з npm</b><span>для плагінів і перевірки звітів Power BI</span></div></div>
+          <div class="prep-item"><div class="ic">4</div><div><b>Git</b><span>для встановлення плагінів Claude з маркетплейсу</span></div></div>
+          <div class="prep-item"><div class="ic">5</div><div><b>Power BI Desktop</b><span>для заняття 5 «Claude + Power BI» (лише Windows)</span></div></div>
+        </div>
+        <div class="notice">
+          <h3>Створіть заявку в ІТ-службу заздалегідь</h3>
+          <p>Встановлення програм на робочий комп'ютер зазвичай потребує прав адміністратора і погодження ІТ. Подайте заявку щонайменше за тиждень до заняття 3. Текст нижче можна скопіювати.</p>
+          <div class="it-text" id="itText">Прошу встановити на мій робочий комп'ютер програмне забезпечення для навчання «Claude для фінансового відділу» (DAN.IT Education):
+1. Claude Desktop (claude.com/download)
+2. Python 3.12+ (Python install manager) з бібліотеками pandas, matplotlib, mcp, httpx
+3. Node.js LTS з npm (nodejs.org)
+4. Git for Windows (git-scm.com)
+5. Power BI Desktop
+
+Також прошу дозволити мережевий доступ до pypi.org, files.pythonhosted.org, registry.npmjs.org, github.com, claude.ai, anthropic.com.
+Потрібно до: [дата заняття 3]</div>
+          <button class="btn small" type="button" id="copyIt">Скопіювати текст заявки</button><span class="copy-ok" id="copyOk" hidden>Скопійовано</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Як заповнювати анкету</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>Що на вас чекає</h3>
+            <ul>
+              <li>5 коротких кроків: про вас, досвід з AI, ваші задачі, технічні можливості, очікування</li>
+              <li>19 питань, більшість — з вибором варіантів</li>
+              <li>близько 7–10 хвилин</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Важливо</h3>
+            <ul>
+              <li>це не іспит — відповіді потрібні, щоб налаштувати програму під групу</li>
+              <li>не вказуйте конфіденційних даних компанії</li>
+              <li>описуючи задачі, пишіть конкретно: які звіти, які дані, скільки часу</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="submit-card" id="start">
+        <h2>Розпочати анкету</h2>
+        <p>Вкажіть прізвище та імʼя так, як під час реєстрації на навчання.</p>
+        <div class="fields">
+          <div id="fLast">
+            <label class="field" for="lastName">Прізвище<span class="req">*</span></label>
+            <input type="text" id="lastName" autocomplete="family-name" placeholder="Наприклад, Шевченко">
+            <div class="err-msg">Вкажіть прізвище</div>
+          </div>
+          <div id="fFirst">
+            <label class="field" for="firstName">Імʼя<span class="req">*</span></label>
+            <input type="text" id="firstName" autocomplete="given-name" placeholder="Наприклад, Олена">
+            <div class="err-msg">Вкажіть імʼя</div>
+          </div>
+        </div>
+        <div class="nav"><button class="btn" id="startBtn" type="button">Почати анкету →</button></div>
+        <div class="form-error" id="introError"></div>
+      </section>
+    </div>
+
+    <form id="testView" hidden novalidate>
+      <div id="steps"></div>
+      <div class="section" style="padding-top:28px;padding-bottom:28px">
+        <div class="nav" style="margin-top:0">
+          <button class="btn ghost" type="button" id="backBtn">← Назад</button>
+          <button class="btn" type="button" id="nextBtn">Далі →</button>
+          <button class="btn" type="submit" id="submitBtn" hidden>Надіслати відповіді</button>
+          <span class="step-info" id="stepInfo"></span>
+        </div>
+        <div class="form-error" id="formError"></div>
+      </div>
+    </form>
+
+    <div id="doneView" class="done" hidden>
+      <section class="section">
+        <h2>Дякуємо, <span class="accent" id="doneName"></span>!</h2>
+        <p class="section-desc" style="font-size:18px">Ваші відповіді надіслано. Не забудьте подати заявку в ІТ-службу на встановлення програм до заняття 3 — без них практичну частину не вийде виконати на вашому комп'ютері.</p>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<script>
+const LESSONS = [
+  ['Модуль 1. Fundamentals та звітність', 'Prompt Engineering', '2 год', 'Основи Claude, робота з контекстом, 5–6 технік промптингу'],
+  ['Модуль 1. Fundamentals та звітність', 'Claude Projects та Skills', '2 год', 'Робочий простір під відділ, Skills на прикладі шаблону консолідації'],
+  ['Модуль 1. Fundamentals та звітність', 'Аналітичні звіти з Claude', '2 год', 'Вивантажені Excel/CSV дочірніх компаній, Code Execution, management summary'],
+  ['Модуль 1. Fundamentals та звітність', 'Автоматизація звітності', '2 год', 'Claude як «мозок» регулярних звітів, підключення через API/MCP до внутрішніх систем'],
+  ['Модуль 2. Claude, Power BI та дані', 'Claude + Power BI', '2 год', 'DAX і Power Query M, структура дашборду, data model'],
+  ['Модуль 2. Claude, Power BI та дані', 'Data Engineering & Python', '2 год', 'Очищення й трансформація даних (pandas), автооновлення джерел, скрипти з Claude'],
+  ['Модуль 3. Vibe coding', 'Claude Code', '2 год', 'Задача природною мовою → робочий скрипт, виправлення помилок у діалозі'],
+  ['Модуль 4. Безпека та відповідальне використання', 'Безпека AI у фінансах', '1,5 год', 'Тарифи й права доступу, розгортання для чутливих даних, межі надійності моделі']
+];
+document.getElementById('lessons').innerHTML = LESSONS.map((l, i) =>
+  '<div class="lesson"><div class="no">' + (i + 1) + '</div><div><span class="module-tag">' + l[0] + '</span><b>' + l[1] + '<span class="dur">· ' + l[2] + '</span></b><span>' + l[3] + '</span></div></div>'
+).join('');
+
+document.getElementById('copyIt').addEventListener('click', () => {
+  const t = document.getElementById('itText').textContent;
+  const ok = () => { const s = document.getElementById('copyOk'); s.hidden = false; setTimeout(() => s.hidden = true, 2500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(ok, selectIt);
+  } else { selectIt(); }
+  function selectIt() { const r = document.createRange(); r.selectNodeContents(document.getElementById('itText')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+});
+
+const STEPS = [
+  { title: 'Про вас', lead: 'Кілька питань про вашу роль — щоб приклади на заняттях були з вашої практики.', items: [
+    { id: 'A1', type: 'radio', t: 'Ваша компанія групи', o: [
+      ['1', 'Агро'], ['2', 'Логістика'], ['3', 'Рітейл'], ['4', 'Девелопмент'], ['5', 'Керуюча компанія'], ['9', 'інша'] ] },
+    { id: 'A2', type: 'radio', t: 'Ваш напрям роботи', o: [
+      ['1', 'фінансова звітність і консолідація'], ['2', 'управлінська звітність, планування й бюджетування (FP&A)'],
+      ['3', 'бухгалтерський облік'], ['4', 'казначейство'], ['5', 'податки'], ['6', 'фінансовий контроль, внутрішній аудит'],
+      ['7', 'керівник фінансового напряму'], ['9', 'інше'] ] },
+    { id: 'A3', type: 'text', t: 'Ваша посада', ph: 'Наприклад, головний фінансовий аналітик' }
+  ]},
+  { title: 'Досвід роботи з AI', lead: 'Чесні відповіді допоможуть почати з потрібного рівня.', items: [
+    { id: 'B1', type: 'radio', t: 'Як часто ви користуєтеся AI-інструментами в роботі?', o: [
+      ['1', 'щодня'], ['2', 'щотижня'], ['3', 'кілька разів пробував(ла)'], ['4', 'ніколи'] ] },
+    { id: 'B2', type: 'check', t: 'Якими інструментами користуєтеся?', hint: 'Можна обрати кілька варіантів', o: [
+      ['1', 'Claude'], ['2', 'ChatGPT'], ['3', 'Microsoft Copilot'], ['4', 'Gemini'], ['5', 'інші'], ['0', 'жодними'] ] },
+    { id: 'B3', type: 'radio', t: 'Чи є у вас доступ до Claude?', o: [
+      ['1', 'корпоративний акаунт'], ['2', 'особистий платний (Pro / Max)'], ['3', 'безкоштовний'], ['4', 'немає'], ['5', 'не знаю'] ] },
+    { id: 'B4', type: 'check', t: 'Що з переліченого ви вже робили з AI?', hint: 'Можна обрати кілька варіантів', o: [
+      ['1', 'писав(ла) листи й тексти'], ['2', 'аналізував(ла) Excel або CSV'], ['3', 'робив(ла) підсумки документів і нарад'],
+      ['4', 'створював(ла) презентації чи звіти'], ['5', 'писав(ла) формули DAX, Excel або скрипти'], ['6', 'використовував(ла) Projects'],
+      ['7', 'створював(ла) Skills'], ['8', 'підключав(ла) інші програми (конектори, MCP)'], ['0', 'нічого з переліченого'] ] }
+  ]},
+  { title: 'Ваші задачі', lead: 'Найважливіший крок: з ваших відповідей ми зберемо кейси для практики.', items: [
+    { id: 'C1', type: 'textarea', t: 'Які 3 робочі задачі забирають у вас найбільше часу?', ph: 'Наприклад: щомісячна консолідація P&L дочірніх компаній, звірка внутрішньогрупових розрахунків, план-факт для керівництва' },
+    { id: 'C2', type: 'textarea', t: 'Яку одну задачу ви найбільше хотіли б передати AI?', ph: 'Опишіть, які дані на вході і що має вийти на виході' },
+    { id: 'C3', type: 'check', t: 'З якими даними ви працюєте найчастіше?', hint: 'Можна обрати кілька варіантів', o: [
+      ['1', 'таблиці Excel'], ['2', 'вивантаження з 1С / BAS'], ['3', 'звіти Power BI / Tableau'], ['4', 'LucaNet'],
+      ['5', 'банківські виписки'], ['6', 'договори й первинні документи'], ['7', 'листи та пошта'], ['8', 'презентації'], ['9', 'інше'] ] },
+    { id: 'C4', type: 'check', t: 'У яких програмах ви працюєте щодня?', hint: 'Можна обрати кілька варіантів', o: [
+      ['1', 'Microsoft 365 (Outlook, Teams, SharePoint)'], ['2', 'Google Workspace'], ['3', '1С / BAS'], ['4', 'Power BI'],
+      ['5', 'Tableau'], ['6', 'LucaNet'], ['7', 'Notion / Confluence'], ['8', 'Jira / Trello / Asana'], ['9', 'Telegram для робочих чатів'], ['10', 'інше'] ] }
+  ]},
+  { title: 'Технічні можливості', lead: 'Від цих відповідей залежить, чи зможете ви виконувати практику на своєму комп\'ютері.', items: [
+    { id: 'D1', type: 'radio', t: 'Чи можете ви самостійно встановлювати програми на робочий комп\'ютер?', o: [
+      ['1', 'так'], ['2', 'лише через ІТ'], ['3', 'не знаю'] ] },
+    { id: 'D2', type: 'radio', t: 'Яка у вас операційна система?', o: [
+      ['1', 'Windows'], ['2', 'macOS'], ['3', 'не знаю'] ] },
+    { id: 'D3', type: 'check', t: 'Що з переліченого вже встановлено на вашому робочому комп\'ютері?', hint: 'Можна обрати кілька варіантів', o: [
+      ['1', 'Claude Desktop'], ['2', 'Python'], ['3', 'Node.js'], ['4', 'Git'], ['5', 'Power BI Desktop'], ['0', 'нічого з переліченого / не знаю'] ] },
+    { id: 'D4', type: 'radio', t: 'Чи подали ви заявку в ІТ-службу на встановлення програм?', o: [
+      ['1', 'так, подав(ла)'], ['2', 'ще ні, подам найближчим часом'], ['3', 'не потрібно — встановлю сам(а)'] ] },
+    { id: 'D5', type: 'radio', t: 'Чи є в компанії правила щодо того, які дані можна завантажувати в AI-інструменти?', o: [
+      ['1', 'так, і я їх знаю'], ['2', 'так, але я їх не знаю'], ['3', 'ні'], ['4', 'не знаю'] ] }
+  ]},
+  { title: 'Ваші очікування', lead: 'Останній крок — що для вас буде успішним результатом навчання.', items: [
+    { id: 'E1', type: 'check', t: 'Що для вас буде успішним результатом навчання?', hint: 'Оберіть до 3 варіантів', max: 3, o: [
+      ['1', 'економити час на рутинних задачах'], ['2', 'швидше робити аналітику і звіти'], ['3', 'автоматизувати консолідацію та регулярну звітність'],
+      ['4', 'працювати з Power BI разом з Claude'], ['5', 'писати скрипти Python без знання програмування'],
+      ['6', 'підключити Claude до робочих програм'], ['7', 'зрозуміти, як безпечно працювати з AI'] ] },
+    { id: 'E2', type: 'radio', t: 'Чи готові ви поділитися на занятті знеособленим прикладом зі своєї роботи (файлом, звітом, шаблоном)?', o: [
+      ['1', 'так'], ['2', 'можливо, після погодження'], ['3', 'ні'] ] },
+    { id: 'E3', type: 'textarea', optional: true, t: 'Що ще нам варто знати, щоб навчання було корисним саме для вас?', ph: 'Необовʼязково' }
+  ]}
+];
+
+/* ---------- рендер ---------- */
+function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+let qNo = 0;
+const stepsEl = document.getElementById('steps');
+STEPS.forEach((s, si) => {
+  const sec = document.createElement('section');
+  sec.className = 'section'; sec.dataset.step = si; sec.hidden = si !== 0;
+  let html = '<div class="section-head"><span class="section-num">' + (si + 1) + ' / ' + STEPS.length + '</span><h2>' + s.title + '</h2></div>' +
+             '<p class="section-desc">' + s.lead + '</p>';
+  s.items.forEach(q => {
+    qNo++;
+    const isText = q.type === 'text' || q.type === 'textarea';
+    const type = isText ? q.type : (q.type === 'check' ? 'checkbox' : 'radio');
+    html += '<div class="q" data-id="' + q.id + '" data-type="' + type + '"' + (q.optional ? ' data-optional="1"' : '') + (q.max ? ' data-max="' + q.max + '"' : '') + '>' +
+      '<p class="q-title"><span class="n">' + qNo + '.</span>' + q.t + (q.optional ? '' : '<span class="req">*</span>') + '</p>' +
+      (q.hint ? '<p class="q-hint">' + q.hint + '</p>' : '');
+    if (isText) {
+      html += q.type === 'text'
+        ? '<input type="text" name="' + q.id + '" placeholder="' + esc(q.ph || '') + '">'
+        : '<textarea name="' + q.id + '" placeholder="' + esc(q.ph || '') + '"></textarea>';
+      html += '<div class="err-msg">Заповніть це поле</div></div>';
+    } else {
+      // варіанти питань з балами перемішуються, «Не знаю» завжди останній
+      const opts = q.type ? q.o : shuffle(q.o).concat([['?', 'Не знаю']]);
+      html += '<div class="opts">' + opts.map(o =>
+        '<label class="opt' + (o[0] === '?' ? ' idk' : '') + '"><input type="' + type + '" name="' + q.id + '" value="' + o[0] + '"><div class="opt-body">' + o[1] + '</div></label>'
+      ).join('') + '</div><div class="err-msg">' + (q.max ? 'Оберіть від 1 до ' + q.max + ' варіантів' : 'Оберіть варіант відповіді') + '</div></div>';
+    }
+  });
+  sec.innerHTML = html;
+  stepsEl.appendChild(sec);
+});
+const TOTAL_Q = qNo;
+
+function isAnswered(q) {
+  const t = q.dataset.type;
+  if (t === 'text' || t === 'textarea') return q.querySelector('input,textarea').value.trim() !== '';
+  return !!q.querySelector('input:checked');
+}
+
+stepsEl.addEventListener('change', e => {
+  const inp = e.target, q = inp.closest('.q');
+  if (inp.type === 'checkbox' && inp.checked) {
+    // «жодними / нічого» (value 0) знімає інші позначки і навпаки
+    q.querySelectorAll('input').forEach(x => {
+      if (inp.value === '0' ? x.value !== '0' : x.value === '0') x.checked = false;
+    });
+    const max = Number(q.dataset.max || 0);
+    if (max && q.querySelectorAll('input:checked').length > max) inp.checked = false;
+  }
+  if (q) q.classList.remove('invalid');
+  updateProgress();
+});
+stepsEl.addEventListener('input', e => {
+  const q = e.target.closest('.q'); if (q) q.classList.remove('invalid');
+  updateProgress();
+});
+
+/* ---------- навігація ---------- */
+let step = 0;
+const $ = id => document.getElementById(id);
+
+function updateProgress() {
+  const answered = [...stepsEl.querySelectorAll('.q')].filter(isAnswered).length;
+  $('bar').style.width = (answered / TOTAL_Q * 100) + '%';
+}
+
+function renderStep() {
+  stepsEl.querySelectorAll('[data-step]').forEach(s => s.hidden = Number(s.dataset.step) !== step);
+  $('testTitle').textContent = STEPS[step].title;
+  $('testLead').textContent = STEPS[step].lead;
+  $('backBtn').hidden = step === 0;
+  $('nextBtn').hidden = step === STEPS.length - 1;
+  $('submitBtn').hidden = step !== STEPS.length - 1;
+  $('stepInfo').textContent = 'Крок ' + (step + 1) + ' з ' + STEPS.length;
+  $('formError').style.display = 'none';
+  window.scrollTo({ top: 0 });
+}
+
+function validateStep(i) {
+  let first = null;
+  stepsEl.querySelectorAll('[data-step="' + i + '"] .q').forEach(q => {
+    const ok = q.dataset.optional ? true : isAnswered(q);
+    q.classList.toggle('invalid', !ok);
+    if (!ok && !first) first = q;
+  });
+  if (first) {
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('formError').textContent = 'Дайте відповідь на всі обовʼязкові питання — пропущені підсвічені червоним.';
+    $('formError').style.display = 'block';
+  }
+  return !first;
+}
+
+$('nextBtn').addEventListener('click', () => { if (validateStep(step)) { step++; renderStep(); } });
+$('backBtn').addEventListener('click', () => { step--; renderStep(); });
+
+function cleanName(v) { return v.trim().replace(/\s+/g, ' '); }
+
+$('startBtn').addEventListener('click', () => {
+  const ln = cleanName($('lastName').value), fn = cleanName($('firstName').value);
+  $('fLast').classList.toggle('invalid', !ln);
+  $('fFirst').classList.toggle('invalid', !fn);
+  if (!ln || !fn) return;
+  $('introView').hidden = true; $('heroIntro').hidden = true;
+  $('testView').hidden = false; $('heroTest').hidden = false;
+  document.querySelector('.progress').hidden = false;
+  step = 0; renderStep(); updateProgress();
+});
+['lastName', 'firstName'].forEach(id => $(id).addEventListener('input', e => e.target.parentElement.classList.remove('invalid')));
+
+/* ---------- відправка в Google Таблицю ---------- */
+function collect() {
+  const a = {};
+  stepsEl.querySelectorAll('.q').forEach(q => {
+    const t = q.dataset.type;
+    if (t === 'text' || t === 'textarea') { a[q.dataset.id] = q.querySelector('input,textarea').value.trim(); return; }
+    const vals = [...q.querySelectorAll('input:checked')].map(x => x.value);
+    a[q.dataset.id] = t === 'checkbox' ? vals.join(',') : (vals[0] || '');
+  });
+  return a;
+}
+
+$('testView').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validateStep(step)) return;
+  const cfg = window.SURVEY_CONFIG, btn = $('submitBtn'), err = $('formError');
+  if (!cfg.endpoint || cfg.endpoint.indexOf('PASTE_') === 0) {
+    err.textContent = 'Анкету ще не підключено до Google Таблиці (не вказано адресу Apps Script).';
+    err.style.display = 'block'; return;
+  }
+  btn.disabled = true; btn.textContent = 'Надсилаємо…';
+  const payload = {
+    formId: cfg.formId,
+    submittedAt: new Date().toISOString(),
+    lastName: cleanName($('lastName').value),
+    firstName: cleanName($('firstName').value),
+    answers: collect()
+  };
+  try {
+    // text/plain → «простий» запит без CORS-preflight, який Apps Script приймає
+    await fetch(cfg.endpoint, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    $('doneName').textContent = payload.firstName;
+    $('testView').hidden = true; $('heroTest').hidden = true;
+    document.querySelector('.progress').hidden = true;
+    $('doneView').hidden = false;
+    window.scrollTo({ top: 0 });
+  } catch (ex) {
+    btn.disabled = false; btn.textContent = 'Надіслати відповіді';
+    err.textContent = 'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.';
+    err.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
