@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM · Лоза і Хміль</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4b3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eeea;--card:#fff;--ink:#15251e;--mute:#566a60;--line:#d0dad3;--green:#1d4b3a;--hop:#c9dc6b;--wine:#8a1f3f;--wine-bg:#f8e7ec;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Golos Text',system-ui,sans-serif}
+h1,h2,h3,.big{font-family:'Sofia Sans Extra Condensed','Golos Text',sans-serif;font-weight:800;line-height:1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hop);outline-offset:1px;box-shadow:0 0 0 2px var(--ink)}
+.btn{border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:600;min-height:42px;padding:0 16px}
+.btn:hover{background:#143629}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.btn.ghost:hover{background:#f1f5f2}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;min-height:42px;border:1px solid #a9b8af;border-radius:8px;background:#fff;padding:8px 11px;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute)}label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+/* вхід */
+#login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--green)}
+#login .box{width:min(400px,100%);background:var(--card);border-radius:14px;padding:28px}
+#login h1{font-size:44px;margin-bottom:8px}#login form{display:grid;gap:12px;margin:20px 0}
+#login .demo{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px}#login p{margin:0;color:var(--mute)}
+.msg{min-height:0;color:var(--wine)!important}.msg:empty{display:none}.msg.ok{color:var(--green)!important}
+/* каркас */
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;display:flex;align-items:center;gap:20px;padding:0 20px;min-height:58px}
+header .brand{font:800 27px/1 'Sofia Sans Extra Condensed',sans-serif;white-space:nowrap}
+nav{display:flex;gap:4px;flex:1}nav button{background:none;border:0;color:#dbe7df;padding:0 14px;min-height:42px;border-radius:8px;font-weight:500}
+nav button[aria-current=page]{background:var(--hop);color:var(--ink)}nav b{font-weight:600;font-size:12px;background:var(--wine);color:#fff;border-radius:9px;padding:1px 7px;margin-left:5px}
+.user{display:flex;gap:10px;align-items:center;font-size:14px}.user button{background:none;border:1px solid #6d8f80;color:#fff;border-radius:8px;min-height:36px;padding:0 12px}
+.demobar{background:var(--hop);padding:7px 20px;font-size:14px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.demobar button{background:none;border:0;text-decoration:underline;font-weight:600;padding:4px 0}
+main{padding:20px;max-width:1500px;margin:auto}.head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.head h1{font-size:40px;flex:1}.head input{width:220px}
+/* дошка */
+.stages{display:none}.board{display:grid;grid-template-columns:repeat(5,minmax(218px,1fr));gap:12px;overflow-x:auto;align-items:start;padding-bottom:12px}
+.col{background:#dde5df;border-radius:12px;padding:10px;min-height:180px}.col.over{outline:3px solid var(--green)}
+.col>h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;margin:2px 4px 2px}.col>h2 span{font:500 14px 'Golos Text'}.col>p{margin:0 4px 10px;color:var(--mute);font-size:13px}
+.lead{display:block;width:100%;text-align:left;border:1px solid transparent;background:var(--card);border-radius:var(--r);padding:12px;margin-bottom:8px}.lead:hover{border-color:var(--green)}
+.lead strong{display:block;font-weight:600;overflow-wrap:anywhere}.lead small{color:var(--mute);display:block;font-size:13px}.lead .row{display:flex;justify-content:space-between;gap:8px;margin-top:8px;align-items:center}
+.warn{color:var(--wine);background:var(--wine-bg);border-radius:6px;padding:2px 7px;font-size:12.5px;font-weight:500}
+.empty{color:var(--mute);padding:14px 4px;margin:0}
+/* задачі, таблиці */
+.panel{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:14px}.panel h2{font-size:27px;margin-bottom:8px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.check{flex:none;width:28px;height:28px;border-radius:7px;border:2px solid var(--green);background:#fff;font-weight:600;line-height:1;color:#fff;padding:0}.check[aria-pressed=true]{background:var(--green)}
+.task div{flex:1;min-width:0}.task.done span{text-decoration:line-through;color:var(--mute)}.task small{display:block;color:var(--mute);font-size:13px}.link{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-align:left}
+.task time{white-space:nowrap;font-size:14px}.late time{color:var(--wine);font-weight:600}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:6px 8px}td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}.r{text-align:right}td small{display:block;color:var(--mute)}
+/* огляд */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.kpi div{background:var(--card);border-radius:12px;padding:16px 18px}.kpi .big{font-size:40px;display:block}.kpi .bad{color:var(--wine)}.kpi small{color:var(--mute);font-size:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 150px;gap:12px;align-items:center;padding:7px 0}.bar i{display:block;height:20px;background:var(--green);border-radius:0 5px 5px 0;min-width:2px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+/* картка ліда */
+#shade{position:fixed;inset:0;background:#0c1a14a8;z-index:9}
+#drawer{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--card);overflow-y:auto;overscroll-behavior:contain;padding:22px 24px calc(30px + env(safe-area-inset-bottom))}
+#drawer .top{display:flex;gap:12px;align-items:flex-start}#drawer h2{font-size:38px;flex:1;overflow-wrap:anywhere}.x{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:42px;height:42px;font-size:20px}
+#drawer h3{font-size:25px;margin:26px 0 8px}.contacts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 14px;color:var(--mute)}.contacts a{color:var(--green);overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quote{border-radius:8px;background:var(--bg);padding:10px 12px;margin:12px 0 0;overflow-wrap:anywhere}
+.item{display:grid;grid-template-columns:1fr 76px 76px 88px 34px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.item small{color:var(--mute);display:block}.item input{padding:6px 8px;text-align:right;min-height:40px}.item .del{border:0;background:none;color:var(--wine);font-size:20px;height:40px;padding:0}
+.item.h{border:0;padding:0;font-size:13px;color:var(--mute)}.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px}.total .big{font-size:36px}
+.add{display:grid;gap:8px;background:var(--bg);border-radius:10px;padding:12px;margin-top:12px}.add .g{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.log{list-style:none;margin:0;padding:0}.log li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.log small{color:var(--mute);display:block}
+dialog{border:0;border-radius:14px;padding:24px;width:min(460px,calc(100% - 32px));color:var(--ink)}dialog::backdrop{background:#0c1a14a8}dialog h2{font-size:32px;margin-bottom:14px}dialog form{display:grid;gap:12px}.acts{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;max-width:calc(100% - 32px);width:max-content}#toast.err{background:var(--wine)}
+body.busy #drawer .btn,body.busy dialog .btn{opacity:.6;pointer-events:none}
+@media(max-width:820px){
+ header{padding:0 14px;min-height:54px}header .brand{flex:1}.user span{display:none}
+ nav{position:fixed;z-index:6;left:0;right:0;bottom:0;background:var(--green);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}nav button{flex:1;padding:0 2px;font-size:14px;min-height:46px;white-space:nowrap}
+ main{padding:14px 14px 96px}.head h1{font-size:34px}.head .search{order:3;width:100%}
+ .stages{display:flex;gap:6px;overflow-x:auto;margin:0 -14px 12px;padding:3px 14px}.stages button{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;min-height:42px;padding:0 12px}.stages button[aria-pressed=true]{background:var(--ink);color:#fff}
+ .board{display:block;overflow:visible}.col{display:none;background:none;padding:0}.col.on{display:block}.col>h2{display:none}
+ .kpi{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.bar{grid-template-columns:86px 1fr 96px;gap:8px;font-size:14px}.kpi .big{font-size:32px}
+ #drawer{padding:16px 16px calc(30px + env(safe-area-inset-bottom))}#drawer h2{font-size:32px}
+ .item{grid-template-columns:1fr 64px 60px 34px;}.item>.n{grid-column:1/-1}.item.h span:nth-child(4){display:none}.item .s{text-align:left!important;grid-column:1;grid-row:2}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){#drawer{animation:in .18s ease-out}@keyframes in{from{transform:translateX(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<section id="login" hidden><div class="box">
+  <h1>Лоза і Хміль</h1><p>CRM для відділу експорту</p>
+  <form id="f-email"><label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label><button class="btn">Отримати код у Telegram</button></form>
+  <form id="f-code" hidden><label>Код з Telegram<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required></label><button class="btn">Увійти</button><button type="button" class="btn ghost" id="again">Інша пошта або новий код</button></form>
+  <p class="msg" id="lmsg" role="status"></p>
+  <div class="demo"><p>Спробувати без входу. Зміни не зберігаються.</p><button class="btn ghost" data-demo="U-2">Демо: менеджер</button><button class="btn ghost" data-demo="U-1">Демо: керівник</button></div>
+</div></section>
+<div id="app" hidden>
+  <header><div class="brand">Лоза і Хміль</div><nav id="nav" aria-label="Розділи"></nav><div class="user"><span id="who"></span><button id="exit">Вийти</button></div></header>
+  <div class="demobar" id="demobar" hidden></div>
+  <main id="main"></main>
+</div>
+<div id="shade" hidden></div><aside id="drawer" role="dialog" aria-modal="true" aria-label="Картка ліда" tabindex="-1" hidden></aside>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+/* Адреса вашого n8n. Для власної копії CRM змініть лише цей рядок. */
+const API = 'https://danit-n8n.duckdns.org/webhook/';
+</script>
+<script>
+/* Ядро CRM «Лоза і Хміль»: однаковий код працює в n8n (вузли Code) і в демо-режимі на сторінці.
+   Функція отримує таблицю і запит, повертає відповідь, список змін для Google Таблиці й повідомлення для Telegram. */
+const SHEETS = { 'Ліди': 101, 'Товари': 102, 'Товари ліда': 103, 'Задачі': 104, 'Користувачі': 105, 'Журнал': 106, 'Входи': 107 };
+const STAGES = ['Новий', 'У роботі', 'Пропозиція', 'Виграно', 'Програно'];
+const CLOSED = ['Виграно', 'Програно'];
+const MAX_DISCOUNT = 10;      // відсотків, більше може дати лише керівник
+const CODE_MINUTES = 10, SESSION_DAYS = 14, MAX_TRIES = 10, STALE_DAYS = 3;
+
+class UserError extends Error {}
+const fail = m => { throw new UserError(m); };
+const clean = (v, n) => String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n || 200);
+const esc = v => String(v).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const digits = v => String(v || '').replace(/\D/g, '');
+const kyivDay = d => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(d);
+const validDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00Z')) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;
+const addDays = (day, n) => { const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const uaDay = s => s.slice(8, 10) + '.' + s.slice(5, 7);
+const money = n => (Math.round(n * 100) / 100).toLocaleString('uk-UA', { maximumFractionDigits: 2 }) + ' €';
+const lineSum = i => Math.round(Number(i['Кількість']) * Number(i['Ціна']) * (100 - Number(i['Знижка %'] || 0))) / 100;
+
+function sha256(text) {
+  const K = [], H = []; let n = 2;
+  const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+  while (K.length < 64) { let p = true; for (let f = 2; f * f <= n; f++) if (n % f === 0) { p = false; break; } if (p) { if (H.length < 8) H.push(frac(Math.pow(n, 1 / 2))); K.push(frac(Math.pow(n, 1 / 3))); } n++; }
+  const bytes = Array.from(unescape(encodeURIComponent(text)), c => c.charCodeAt(0)), len = bytes.length * 8;
+  bytes.push(128); while (bytes.length % 64 !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push(Math.floor(len / Math.pow(256, i)) & 255);
+  const rot = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < bytes.length; o += 64) {
+    const w = []; for (let i = 0; i < 16; i++) w[i] = (bytes[o + i * 4] << 24) | (bytes[o + i * 4 + 1] << 16) | (bytes[o + i * 4 + 2] << 8) | bytes[o + i * 4 + 3];
+    for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = (w[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + w[i - 7] + (rot(b, 17) ^ rot(b, 19) ^ (b >>> 10))) | 0; }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+/* ---- Таблиця: читання за назвами колонок, зміни збираються в один запит ---- */
+function openDb(valueRanges) {
+  const db = { t: {}, head: {}, last: {}, requests: [] };
+  const names = Object.keys(SHEETS);
+  valueRanges.forEach((vr, k) => {
+    const name = names.find(n => String(vr.range || '').replace(/'/g, '').split('!')[0] === n) || names[k];
+    const v = vr.values || [], head = (v[0] || []).map(String);
+    db.head[name] = head; db.last[name] = Math.max(v.length, 1);
+    db.t[name] = v.map((r, i) => { const o = { _r: i }; head.forEach((h, c) => { o[h] = r[c] === undefined ? '' : r[c]; }); return o; })
+      .slice(1).filter(o => o[head[0]] !== '');
+  });
+  const cell = v => ({ userEnteredValue: typeof v === 'number' ? { numberValue: v } : { stringValue: String(v) } });
+  db.append = (name, o) => {
+    db.requests.push({ appendCells: { sheetId: SHEETS[name], rows: [{ values: db.head[name].map(h => cell(o[h] === undefined ? '' : o[h])) }], fields: 'userEnteredValue' } });
+    const row = Object.assign({}, o, { _r: db.last[name]++ }); db.t[name].push(row); return row;
+  };
+  db.update = (name, row, f) => {
+    for (const h of Object.keys(f)) {
+      const c = db.head[name].indexOf(h); if (c < 0) throw new Error('Немає колонки «' + h + '» у вкладці «' + name + '»');
+      db.requests.push({ updateCells: { start: { sheetId: SHEETS[name], rowIndex: row._r, columnIndex: c }, rows: [{ values: [cell(f[h])] }], fields: 'userEnteredValue' } });
+      row[h] = f[h];
+    }
+  };
+  return db;
+}
+
+/* ---- Спільні дії ---- */
+function tools(db, ctx) {
+  const now = ctx.now, iso = now.toISOString(); let p = 64;
+  const id = (prefix, name) => { for (;;) { const s = prefix + '-' + ctx.rnd.slice(p, p + 6).toUpperCase(); p += 6; if (s.length < 8) throw new Error('Бракує випадкових символів'); if (!db.t[name].some(r => r['ID'] === s)) return s; } };
+  const log = (lead, who, action, details) => db.append('Журнал', { 'Час': iso, 'Лід': lead, 'Хто': who, 'Дія': action, 'Деталі': details || '' });
+  const touch = lead => db.update('Ліди', lead, { 'Оновлено': iso });
+  const messages = [];
+  const notify = (userId, text) => { const u = db.t['Користувачі'].find(x => x['ID'] === userId); if (u && digits(u['Telegram ID']) && u['Активний'] === 'так') messages.push({ chatId: String(u['Telegram ID']), text }); };
+  const nextManager = () => {
+    const m = db.t['Користувачі'].filter(u => u['Роль'] === 'менеджер' && u['Активний'] === 'так');
+    if (!m.length) return (db.t['Користувачі'].find(u => u['Роль'] === 'керівник') || {})['ID'] || '';
+    const open = u => db.t['Ліди'].filter(l => l['Менеджер'] === u['ID'] && !CLOSED.includes(l['Етап'])).length;
+    return m.sort((a, b) => open(a) - open(b))[0]['ID'];
+  };
+  return { now, iso, today: kyivDay(now), id, log, touch, messages, notify, nextManager };
+}
+const qtyOf = v => { const n = Number(v); if (!Number.isInteger(n) || n < 1 || n > 10000) fail('Кількість має бути цілим числом від 1 до 10 000'); return n; };
+function addItem(db, k, lead, product, qty, discount) {
+  return db.append('Товари ліда', { 'ID': k.id('I', 'Товари ліда'), 'Лід': lead['ID'], 'Товар': product['ID'], 'Назва': product['Назва'],
+    'Кількість': qty, 'Ціна': Number(product['Ціна']), 'Знижка %': discount, 'Додано': k.iso, 'Видалено': '' });
+}
+const catalog = db => db.t['Товари'].filter(p => p['Активний'] === 'так').map(p => ({ id: p['ID'], name: p['Назва'], cat: p['Категорія'], unit: p['Одиниця'], price: Number(p['Ціна']), about: p['Опис'] }));
+
+/* ---- 1. Заявка з лендингу ---- */
+function handlePublic(db, body, ctx) {
+  const k = tools(db, ctx), done = { ok: true };
+  if (body.action === 'catalog') return { resp: { ok: true, products: catalog(db) }, messages: [] };
+  if (clean(body.website) || Number(body.elapsed) < 3) return { resp: done, messages: [] };     // пастка для ботів
+  const company = clean(body.company, 120), contact = clean(body.contact, 80), phone = clean(body.phone, 30), email = clean(body.email, 120).toLowerCase();
+  if (!company || !contact) fail('Вкажіть компанію та контактну особу');
+  if (digits(phone).length < 9 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('Залиште телефон або email, щоб ми могли відповісти');
+  const hourAgo = new Date(k.now - 3600e3).toISOString();
+  if (db.t['Журнал'].filter(l => l['Хто'] === 'Лендинг' && l['Час'] > hourAgo).length >= 30) fail('Зараз забагато заявок. Спробуйте за годину');
+  const wanted = (Array.isArray(body.items) ? body.items : []).slice(0, 10)
+    .map(i => ({ p: db.t['Товари'].find(p => p['ID'] === i.id && p['Активний'] === 'так'), q: Number(i.qty) })).filter(x => x.p && x.q > 0).map(x => ({ p: x.p, q: qtyOf(x.q) }));
+  const comment = clean(body.comment, 1000);
+  const same = db.t['Ліди'].find(l => !CLOSED.includes(l['Етап']) &&
+    ((digits(phone).length >= 9 && digits(l['Телефон']).slice(-9) === digits(phone).slice(-9)) || (email && String(l['Email']).toLowerCase() === email)));
+  const list = wanted.map(x => x.p['Назва'] + ' × ' + x.q).join(', ');
+  if (same) {
+    k.log(same['ID'], 'Лендинг', 'Повторна заявка', [comment, list].filter(Boolean).join(' · '));
+    db.append('Задачі', { 'ID': k.id('T', 'Задачі'), 'Лід': same['ID'], 'Задача': 'Відповісти на повторну заявку', 'Термін': k.today, 'Виконавець': same['Менеджер'], 'Статус': 'відкрита', 'Створено': k.iso, 'Виконано': '' });
+    k.touch(same);
+    k.notify(same['Менеджер'], '🔁 <b>Повторна заявка</b>\n' + esc(same['Компанія']) + (list ? '\n' + esc(list) : ''));
+    return { resp: done, messages: k.messages };
+  }
+  const manager = k.nextManager();
+  const lead = db.append('Ліди', { 'ID': k.id('L', 'Ліди'), 'Створено': k.iso, 'Компанія': company, 'Контакт': contact, 'Телефон': phone, 'Email': email,
+    'Країна': clean(body.country, 60), 'Джерело': 'Лендинг', 'Етап': 'Новий', 'Менеджер': manager, 'Коментар': comment, 'Оновлено': k.iso });
+  wanted.forEach(x => addItem(db, k, lead, x.p, x.q, 0));
+  db.append('Задачі', { 'ID': k.id('T', 'Задачі'), 'Лід': lead['ID'], 'Задача': 'Зателефонувати: нова заявка', 'Термін': k.today, 'Виконавець': manager, 'Статус': 'відкрита', 'Створено': k.iso, 'Виконано': '' });
+  k.log(lead['ID'], 'Лендинг', 'Нова заявка', list);
+  const total = wanted.reduce((s, x) => s + x.q * Number(x.p['Ціна']), 0);
+  k.notify(manager, '🍇 <b>Нова заявка</b>\n' + esc(company) + (lead['Країна'] ? ', ' + esc(lead['Країна']) : '') + '\n' + esc(contact) + ' ' + esc(phone || email) + (list ? '\n' + esc(list) + '\nСума: ' + money(total) : ''));
+  return { resp: done, messages: k.messages };
+}
+
+/* ---- 2. Вхід за кодом з Telegram ---- */
+function saveEntry(db, k, o) {                      // займаємо прострочений рядок, щоб вкладка не росла
+  const old = db.t['Входи'].find(r => r['Діє до'] < new Date(k.now - 3600e3).toISOString());
+  if (old) db.update('Входи', old, o); else db.append('Входи', o);
+}
+function handleLogin(db, body, ctx) {
+  const k = tools(db, ctx), email = clean(body.email, 120).toLowerCase();
+  const user = email && db.t['Користувачі'].find(u => String(u['Email']).toLowerCase() === email && u['Активний'] === 'так');
+  const row = user && db.t['Входи'].find(r => r['Тип'] === 'код' && r['Користувач'] === user['ID']);
+  if (body.action === 'request') {
+    const resp = { ok: true, message: 'Якщо ця адреса є в CRM і Telegram підключено, код прийде за кілька секунд.' };
+    if (!user || !digits(user['Telegram ID'])) return { resp, messages: [] };
+    const recent = row && new Date(row['Діє до']).getTime();
+    if (row && recent - CODE_MINUTES * 60e3 > k.now - 60e3) return { resp, messages: [] };                 // не частіше ніж раз на хвилину
+    const tries = row && recent > k.now - 3600e3 ? Number(row['Спроби']) : 0;
+    if (tries >= MAX_TRIES) return { resp, messages: [] };
+    const code = String(parseInt(ctx.rnd.slice(64, 74), 16) % 1000000).padStart(6, '0');
+    const o = { 'Тип': 'код', 'Користувач': user['ID'], 'Хеш': sha256(user['ID'] + ':' + code), 'Діє до': new Date(k.now.getTime() + CODE_MINUTES * 60e3).toISOString(), 'Спроби': tries };
+    if (row) db.update('Входи', row, o); else saveEntry(db, k, o);
+    k.notify(user['ID'], 'Код для входу в CRM: <b>' + code + '</b>\nДіє ' + CODE_MINUTES + ' хвилин. Нікому його не передавайте.');
+    return { resp, messages: k.messages };
+  }
+  if (body.action === 'verify') {
+    const bad = 'Код неправильний або прострочений';
+    if (!row || row['Діє до'] < k.iso || !row['Хеш'] || Number(row['Спроби']) >= MAX_TRIES) fail(bad);
+    if (row['Хеш'] !== sha256(user['ID'] + ':' + digits(body.code))) { db.update('Входи', row, { 'Спроби': Number(row['Спроби']) + 1 }); return { resp: { ok: false, error: bad }, messages: [] }; }
+    db.update('Входи', row, { 'Хеш': '', 'Спроби': 0 });
+    const token = ctx.rnd.slice(0, 64);
+    saveEntry(db, k, { 'Тип': 'сесія', 'Користувач': user['ID'], 'Хеш': sha256(token), 'Діє до': new Date(k.now.getTime() + SESSION_DAYS * 864e5).toISOString(), 'Спроби': 0 });
+    return { resp: { ok: true, token }, messages: [] };
+  }
+  fail('Невідома дія');
+}
+
+/* ---- 3. Робота в CRM ---- */
+function handleApi(db, body, ctx) {
+  const k = tools(db, ctx); let me = ctx.demoUser && db.t['Користувачі'].find(u => u['ID'] === ctx.demoUser), session;
+  if (!me) {
+    const token = String(body.token || ''), h = token.length === 64 ? sha256(token) : '';
+    session = h && db.t['Входи'].find(r => r['Тип'] === 'сесія' && r['Хеш'] === h && r['Діє до'] > k.iso);
+    me = session && db.t['Користувачі'].find(u => u['ID'] === session['Користувач'] && u['Активний'] === 'так');
+    if (!me) return { resp: { ok: false, auth: false, error: 'Увійдіть ще раз' }, messages: [] };
+  }
+  const boss = me['Роль'] === 'керівник', who = me['Імʼя'];
+  const leads = () => db.t['Ліди'].filter(l => boss || l['Менеджер'] === me['ID']);
+  const lead = x => leads().find(l => l['ID'] === x) || fail('Ліда не знайдено або він закріплений за іншим менеджером');
+  const openLead = x => { const l = lead(x); if (CLOSED.includes(l['Етап'])) fail('Угоду закрито. Щоб змінити товари, поверніть ліда в роботу'); return l; };
+  const item = x => db.t['Товари ліда'].find(i => i['ID'] === x && !i['Видалено']) || fail('Товар у ліді не знайдено');
+  const discount = v => { const d = Number(v || 0); if (!(d >= 0 && d <= 100)) fail('Знижка має бути від 0 до 100%'); if (!boss && d > MAX_DISCOUNT) fail('Знижку понад ' + MAX_DISCOUNT + '% може дати лише керівник'); return Math.round(d * 100) / 100; };
+  const employee = x => db.t['Користувачі'].find(u => u['ID'] === x && u['Активний'] === 'так') || fail('Співробітника не знайдено');
+  const task = x => db.t['Задачі'].find(t => t['ID'] === x && (boss || t['Виконавець'] === me['ID'] || leads().some(l => l['ID'] === t['Лід']))) || fail('Задачу не знайдено');
+
+  const actions = {
+    state() {},
+    logout() { if (session) db.update('Входи', session, { 'Хеш': '', 'Діє до': '2000-01-01T00:00:00.000Z' }); },
+    'lead.create'() {
+      const company = clean(body.company, 120); if (!company) fail('Вкажіть компанію');
+      const l = db.append('Ліди', { 'ID': k.id('L', 'Ліди'), 'Створено': k.iso, 'Компанія': company, 'Контакт': clean(body.contact, 80), 'Телефон': clean(body.phone, 30), 'Email': clean(body.email, 120).toLowerCase(),
+        'Країна': clean(body.country, 60), 'Джерело': 'Вручну', 'Етап': 'Новий', 'Менеджер': me['ID'], 'Коментар': clean(body.comment, 1000), 'Оновлено': k.iso });
+      k.log(l['ID'], who, 'Створено ліда'); return { created: l['ID'] };
+    },
+    'lead.stage'() {
+      const l = lead(body.id), s = body.stage; if (!STAGES.includes(s)) fail('Невідомий етап'); if (s === l['Етап']) return;
+      if (s === 'Виграно' && !db.t['Товари ліда'].some(i => i['Лід'] === l['ID'] && !i['Видалено'])) fail('Щоб закрити угоду як виграну, додайте хоча б один товар');
+      const reason = clean(body.reason, 300); if (s === 'Програно' && !reason) fail('Вкажіть причину, чому угоду програно');
+      k.log(l['ID'], who, 'Етап: ' + l['Етап'] + ' → ' + s, reason); db.update('Ліди', l, { 'Етап': s, 'Оновлено': k.iso });
+    },
+    'lead.assign'() {
+      if (!boss) fail('Змінити відповідального може лише керівник');
+      const l = lead(body.id), u = employee(body.user); if (l['Менеджер'] === u['ID']) return;
+      const old = l['Менеджер']; db.update('Ліди', l, { 'Менеджер': u['ID'], 'Оновлено': k.iso });
+      db.t['Задачі'].filter(t => t['Лід'] === l['ID'] && t['Статус'] === 'відкрита' && t['Виконавець'] === old).forEach(t => db.update('Задачі', t, { 'Виконавець': u['ID'] }));
+      k.log(l['ID'], who, 'Відповідальний: ' + u['Імʼя']); k.notify(u['ID'], '👤 Вам передали ліда: <b>' + esc(l['Компанія']) + '</b>');
+    },
+    'lead.note'() { const l = lead(body.id), t = clean(body.text, 1000); if (!t) fail('Напишіть нотатку'); k.log(l['ID'], who, 'Нотатка', t); k.touch(l); },
+    'item.add'() {
+      const l = openLead(body.lead), p = db.t['Товари'].find(x => x['ID'] === body.product && x['Активний'] === 'так') || fail('Оберіть товар');
+      const q = qtyOf(body.qty), d = discount(body.discount); addItem(db, k, l, p, q, d);
+      k.log(l['ID'], who, 'Додано товар', p['Назва'] + ' × ' + q + (d ? ', знижка ' + d + '%' : '')); k.touch(l);
+    },
+    'item.update'() {
+      const i = item(body.id), l = openLead(i['Лід']), q = qtyOf(body.qty), same = Number(body.discount) === Number(i['Знижка %']);
+      const d = same ? Number(i['Знижка %']) : discount(body.discount);
+      if (q === Number(i['Кількість']) && same) return;
+      db.update('Товари ліда', i, { 'Кількість': q, 'Знижка %': d }); k.log(l['ID'], who, 'Змінено товар', i['Назва'] + ' × ' + q + (d ? ', знижка ' + d + '%' : '')); k.touch(l);
+    },
+    'item.remove'() { const i = item(body.id), l = openLead(i['Лід']); db.update('Товари ліда', i, { 'Видалено': k.iso }); k.log(l['ID'], who, 'Прибрано товар', i['Назва']); k.touch(l); },
+    'task.add'() {
+      const l = body.lead ? lead(body.lead) : null, t = clean(body.text, 200), due = String(body.due || ''); if (!t) fail('Напишіть, що зробити'); if (!validDay(due)) fail('Вкажіть термін');
+      const u = employee(body.user || (l && l['Менеджер']) || me['ID']); if (!boss && u['ID'] !== me['ID']) fail('Призначати задачі іншим може лише керівник');
+      db.append('Задачі', { 'ID': k.id('T', 'Задачі'), 'Лід': l ? l['ID'] : '', 'Задача': t, 'Термін': due, 'Виконавець': u['ID'], 'Статус': 'відкрита', 'Створено': k.iso, 'Виконано': '' });
+      if (l) { k.log(l['ID'], who, 'Нова задача', t + ' до ' + uaDay(due)); k.touch(l); }
+      if (u['ID'] !== me['ID']) k.notify(u['ID'], '📌 Нова задача: <b>' + esc(t) + '</b>\nДо ' + uaDay(due) + (l ? '\n' + esc(l['Компанія']) : ''));
+    },
+    'task.toggle'() {
+      const t = task(body.id), done = t['Статус'] !== 'виконана'; db.update('Задачі', t, { 'Статус': done ? 'виконана' : 'відкрита', 'Виконано': done ? k.iso : '' });
+      const l = t['Лід'] && leads().find(x => x['ID'] === t['Лід']); if (l) { k.log(l['ID'], who, done ? 'Задачу виконано' : 'Задачу відкрито знову', t['Задача']); k.touch(l); }
+    }
+  };
+  if (!Object.prototype.hasOwnProperty.call(actions, body.action)) fail('Невідома дія');
+  const extra = actions[body.action]() || {};
+  if (body.action === 'logout') return { resp: { ok: true }, messages: [] };
+
+  const mine = leads(), ids = new Set(mine.map(l => l['ID'])), num = Number;
+  return { messages: k.messages, resp: Object.assign({ ok: true, today: k.today, stages: STAGES, maxDiscount: boss ? 100 : MAX_DISCOUNT, staleDays: STALE_DAYS,
+    me: { id: me['ID'], name: who, boss },
+    users: db.t['Користувачі'].filter(u => u['Активний'] === 'так').map(u => ({ id: u['ID'], name: u['Імʼя'], role: u['Роль'] })),
+    products: catalog(db),
+    leads: mine.map(l => ({ id: l['ID'], created: l['Створено'], company: l['Компанія'], contact: l['Контакт'], phone: String(l['Телефон']), email: l['Email'], country: l['Країна'], source: l['Джерело'], stage: l['Етап'], user: l['Менеджер'], comment: l['Коментар'], updated: l['Оновлено'] })),
+    items: db.t['Товари ліда'].filter(i => !i['Видалено'] && ids.has(i['Лід'])).map(i => ({ id: i['ID'], lead: i['Лід'], product: i['Товар'], name: i['Назва'], qty: num(i['Кількість']), price: num(i['Ціна']), discount: num(i['Знижка %'] || 0), sum: lineSum(i) })),
+    tasks: db.t['Задачі'].filter(t => ids.has(t['Лід']) || t['Виконавець'] === me['ID'] || (boss && !t['Лід'])).map(t => ({ id: t['ID'], lead: ids.has(t['Лід']) ? t['Лід'] : '', text: t['Задача'], due: t['Термін'], user: t['Виконавець'], done: t['Статус'] === 'виконана' })),
+    log: db.t['Журнал'].filter(l => ids.has(l['Лід'])).slice(-600).map(l => ({ at: l['Час'], lead: l['Лід'], who: l['Хто'], action: l['Дія'], details: l['Деталі'] }))
+  }, extra) };
+}
+
+/* ---- 4. Ранкові нагадування ---- */
+function morning(db, body, ctx) {
+  const k = tools(db, ctx), staleFrom = new Date(k.now - STALE_DAYS * 864e5).toISOString();
+  db.t['Користувачі'].forEach(u => {
+    const t = db.t['Задачі'].filter(x => x['Виконавець'] === u['ID'] && x['Статус'] === 'відкрита'), name = id => { const l = db.t['Ліди'].find(x => x['ID'] === id); return l ? ' (' + esc(l['Компанія']) + ')' : ''; };
+    const late = t.filter(x => x['Термін'] < k.today), now = t.filter(x => x['Термін'] === k.today);
+    const stale = db.t['Ліди'].filter(l => (u['Роль'] === 'керівник' || l['Менеджер'] === u['ID']) && !CLOSED.includes(l['Етап']) && l['Оновлено'] < staleFrom);
+    const block = (title, rows) => rows.length ? '\n\n<b>' + title + ': ' + rows.length + '</b>\n' + rows.slice(0, 7).join('\n') + (rows.length > 7 ? '\n… ще ' + (rows.length - 7) : '') : '';
+    const text = block('Прострочено', late.map(x => '• ' + uaDay(x['Термін']) + ' ' + esc(x['Задача']) + name(x['Лід']))) + block('На сьогодні', now.map(x => '• ' + esc(x['Задача']) + name(x['Лід'])))
+      + block('Ліди без руху понад ' + STALE_DAYS + ' дні', stale.map(l => '• ' + esc(l['Компанія']) + ', ' + l['Етап'].toLowerCase()));
+    if (text) k.notify(u['ID'], '☀️ Доброго ранку!' + text);
+  });
+  return { resp: { ok: true }, messages: k.messages };
+}
+
+function run(handler, valueRanges, body, ctx) {
+  const db = openDb(valueRanges);
+  try { const r = handler(db, body && typeof body === 'object' ? body : {}, ctx); return { resp: r.resp, requests: db.requests, messages: r.messages, db }; }
+  catch (e) { if (e instanceof UserError) return { resp: { ok: false, error: e.message }, requests: [], messages: [], db }; throw e; }
+}
+
+/* Вигадані дані. Дати рахуються від сьогодні, тому демо завжди «свіже». */
+function seedData(now) {
+  const at = (d, h) => { const x = new Date(now - d * 864e5); x.setUTCHours(h || 9, 12, 0, 0); return (x > now ? now : x).toISOString(); };
+  const day = d => addDays(kyivDay(now), d);
+  const T = {};
+  T['Користувачі'] = [['ID','Імʼя','Роль','Email','Telegram ID','Активний'],
+    ['U-1','Ірина Гончар','керівник','iryna@loza-khmil.example','','так'], ['U-2','Марко Левчук','менеджер','marko@loza-khmil.example','','так'], ['U-3','Софія Дячук','менеджер','sofiia@loza-khmil.example','','так']];
+  T['Товари'] = [['ID','Назва','Категорія','Одиниця','Ціна','Активний','Опис'],
+    ['P-01','Лоза Біла, сухе','Вино','ящик 6 × 0,75 л',38,'так','Легке, з яблуком і лаймом'], ['P-02','Лоза Червона, сухе','Вино','ящик 6 × 0,75 л',42,'так','Вишня, слива, пів року в дубі'],
+    ['P-03','Лоза Ігристе, брют','Вино','ящик 6 × 0,75 л',56,'так','Класичний метод, 18 місяців'], ['P-04','Хміль Світлий, лагер','Пиво','кег 30 л',64,'так','Чистий, з мʼякою гіркотою'],
+    ['P-05','Хміль Бурштиновий, ель','Пиво','ящик 24 × 0,33 л',29,'так','Карамель і цитрус'], ['P-06','Мед Липовий, питний','Мед','ящик 6 × 0,5 л',47,'так','Липовий мед, 12% міцності'],
+    ['P-07','Мед з терном, питний','Мед','ящик 6 × 0,5 л',51,'так','Терпкий, для сирів'], ['P-08','Сидр Садовий','Сидр','ящик 12 × 0,5 л',33,'ні','Знято з продажу']];
+  T['Ліди'] = [['ID','Створено','Компанія','Контакт','Телефон','Email','Країна','Джерело','Етап','Менеджер','Коментар','Оновлено'],
+    ['L-1001',at(0,6),'Nordhavn Vin','Mads Holm','+45 20 00 10 01','mads@nordhavn.example','Данія','Лендинг','Новий','U-2','Шукаємо ігристе для ресторанів',at(0,6)],
+    ['L-1002',at(1),'Karczma Pod Lipą','Ewa Nowak','+48 500 001 002','ewa@podlipa.example','Польща','Лендинг','Новий','U-3','',at(1)],
+    ['L-1003',at(6),'Tallinn Tap House','Kaur Tamm','+372 5000 1003','kaur@taphouse.example','Естонія','Виставка','У роботі','U-2','Цікавлять кеги, 2 поставки на місяць',at(5)],
+    ['L-1004',at(9),'Weinkontor Elbe','Jonas Weber','+49 1500 001004','jonas@elbe.example','Німеччина','Рекомендація','У роботі','U-3','Просить зразки перед замовленням',at(1,14)],
+    ['L-1005',at(14),'Bistro Morava','Petra Dvořáková','+420 600 001 005','petra@morava.example','Чехія','Лендинг','Пропозиція','U-2','Чекає на пропозицію зі знижкою',at(4)],
+    ['L-1006',at(16),'Baltic Cellar','Rūta Kazlauskienė','+370 600 01006','ruta@balticcellar.example','Литва','Виставка','Пропозиція','U-3','',at(2)],
+    ['L-1007',at(30),'Honung och Humle','Elsa Lind','+46 70 000 10 07','elsa@honung.example','Швеція','Лендинг','Виграно','U-2','Перша поставка в січні',at(8)],
+    ['L-1008',at(26),'Casa del Vino Turia','Pablo Ruiz','+34 600 001 008','pablo@turia.example','Іспанія','Рекомендація','Програно','U-3','',at(10)],
+    ['L-1009',at(22),'Riga Market Hall','Jānis Bērziņš','+371 2000 1009','janis@marketh.example','Латвія','Лендинг','Виграно','U-3','',at(12)],
+    ['L-1010',at(3),'De Gouden Hop','Lotte Visser','+31 6 0000 1010','lotte@goudenhop.example','Нідерланди','Лендинг','У роботі','U-3','Крафтові магазини, 6 точок',at(0,7)]];
+  const it = (n,l,p,name,q,pr,d) => ['I-'+n,l,p,name,q,pr,d,at(2),''];
+  T['Товари ліда'] = [['ID','Лід','Товар','Назва','Кількість','Ціна','Знижка %','Додано','Видалено'],
+    it(2001,'L-1001','P-03','Лоза Ігристе, брют',20,56,0), it(2002,'L-1003','P-04','Хміль Світлий, лагер',40,64,5), it(2003,'L-1004','P-01','Лоза Біла, сухе',60,38,0), it(2004,'L-1004','P-02','Лоза Червона, сухе',40,42,0),
+    it(2005,'L-1005','P-06','Мед Липовий, питний',25,47,10), it(2006,'L-1005','P-05','Хміль Бурштиновий, ель',30,29,10), it(2007,'L-1006','P-02','Лоза Червона, сухе',120,42,8), it(2008,'L-1006','P-03','Лоза Ігристе, брют',30,56,8),
+    it(2009,'L-1007','P-06','Мед Липовий, питний',80,45,5), it(2010,'L-1007','P-07','Мед з терном, питний',40,51,5), it(2011,'L-1008','P-01','Лоза Біла, сухе',200,38,10), it(2012,'L-1009','P-04','Хміль Світлий, лагер',35,64,0), it(2013,'L-1010','P-05','Хміль Бурштиновий, ель',90,29,5)];
+  const tk = (n,l,t,d,u,done) => ['T-'+n,l,t,day(d),u,done?'виконана':'відкрита',at(3),done?at(1):''];
+  T['Задачі'] = [['ID','Лід','Задача','Термін','Виконавець','Статус','Створено','Виконано'],
+    tk(3001,'L-1001','Зателефонувати: нова заявка',0,'U-2'), tk(3002,'L-1002','Зателефонувати: нова заявка',-1,'U-3'), tk(3003,'L-1003','Уточнити графік поставок кегів',-3,'U-2'), tk(3004,'L-1004','Надіслати зразки вина',1,'U-3'),
+    tk(3005,'L-1005','Надіслати пропозицію зі знижкою',-2,'U-2'), tk(3006,'L-1006','Узгодити умови доставки',0,'U-3'), tk(3007,'L-1007','Підготувати документи на поставку',5,'U-2'), tk(3008,'L-1010','Порахувати доставку на 6 точок',3,'U-3'), tk(3009,'L-1009','Отримати відгук про поставку',-4,'U-3',true), tk(3010,'','Підбити підсумки грудня',4,'U-1')];
+  T['Журнал'] = [['Час','Лід','Хто','Дія','Деталі'],
+    [at(30),'L-1007','Лендинг','Нова заявка',''], [at(26),'L-1008','Софія Дячук','Створено ліда',''], [at(14),'L-1005','Лендинг','Нова заявка','Мед Липовий × 25'], [at(12),'L-1009','Софія Дячук','Етап: Пропозиція → Виграно',''],
+    [at(10),'L-1008','Софія Дячук','Етап: Пропозиція → Програно','Обрали місцевого постачальника'], [at(8),'L-1007','Марко Левчук','Етап: Пропозиція → Виграно',''], [at(5),'L-1003','Марко Левчук','Нотатка','Готові взяти 40 кегів, якщо вкладемося в 5 днів доставки'],
+    [at(4),'L-1005','Марко Левчук','Етап: У роботі → Пропозиція',''], [at(2),'L-1006','Софія Дячук','Нотатка','Просять відтермінування 14 днів'], [at(1),'L-1002','Лендинг','Нова заявка',''], [at(1,14),'L-1004','Софія Дячук','Нотатка','Зразки: по дві пляшки кожного'], [at(0,6),'L-1001','Лендинг','Нова заявка','Лоза Ігристе, брют × 20'], [at(0,7),'L-1010','Софія Дячук','Етап: Новий → У роботі','']];
+  T['Входи'] = [['Тип','Користувач','Хеш','Діє до','Спроби']];
+  return Object.keys(SHEETS).map(n => ({ range: "'" + n + "'!A1:Z", values: T[n] }));
+}
+
+</script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s), h = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let S = null, tab = 'leads', openId = null, stageOn = 'Новий', q = '', demo = null, base = null, busy = false, shown = false;
+const store = { get() { try { return localStorage.getItem('lk-crm-token') || ''; } catch (e) { return this.v || ''; } }, set(v) { this.v = v; try { v ? localStorage.setItem('lk-crm-token', v) : localStorage.removeItem('lk-crm-token'); } catch (e) {} }, v: '' };
+const eur = n => Math.round(n).toLocaleString('uk-UA') + ' €', eur2 = n => n.toLocaleString('uk-UA', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+const dm = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '', when = s => new Date(s).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const plural = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+
+async function post(path, body) {
+  let r; try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }); } catch (e) { throw new Error('Немає звʼязку із сервером. Перевірте інтернет і спробуйте ще раз'); }
+  try { return await r.json(); } catch (e) { throw new Error('Сервер CRM не відповідає. Перевірте, чи увімкнено процес у n8n'); }
+}
+function demoCall(body) {           // той самий код, що й у n8n, але таблиця живе в памʼяті сторінки
+  const rnd = Array.from(crypto.getRandomValues(new Uint8Array(100)), b => b.toString(16).padStart(2, '0')).join('');
+  const names = Object.keys(SHEETS), r = run(handleApi, base, body, { now: new Date(), rnd, demoUser: demo }), val = c => Object.values(c.userEnteredValue)[0];
+  r.requests.forEach(x => { const a = x.appendCells, u = x.updateCells, vr = base[names.findIndex(n => SHEETS[n] === (a ? a.sheetId : u.start.sheetId))];
+    if (a) vr.values.push(a.rows[0].values.map(val)); else vr.values[u.start.rowIndex][u.start.columnIndex] = val(u.rows[0].values[0]); });
+  return r.resp;
+}
+async function call(body, okText) {
+  if (busy) return false; busy = true; document.body.classList.add('busy');
+  try {
+    const r = demo ? demoCall(body) : await post('crm-api', Object.assign({ token: store.get() }, body));
+    if (r.auth === false) { store.set(''); S = null; closeLead(); if ($('#dlg').open) $('#dlg').close(); showLogin(r.error); return false; }
+    if (!r.ok) { toast(r.error || 'Не вдалося зберегти', true); return false; }
+    S = r; render(); if (okText) toast(okText); return r;
+  } catch (e) { toast(e.message, true); return false; } finally { busy = false; document.body.classList.remove('busy'); }
+}
+let tt; function toast(t, err) { const e = $('#toast'); e.textContent = t; e.className = err ? 'err' : ''; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, err ? 6000 : 2500); const d = $('#dlg'); (d.open ? d : document.body).append(e); }
+
+/* ---- дані для екранів ---- */
+const closed = l => l.stage === 'Виграно' || l.stage === 'Програно', itemsOf = id => S.items.filter(i => i.lead === id), sum = id => itemsOf(id).reduce((a, i) => a + i.sum, 0);
+const user = id => (S.users.find(u => u.id === id) || { name: 'Не призначено' }).name, L = id => S.leads.find(l => l.id === id);
+const late = t => !t.done && t.due < S.today, stale = l => !closed(l) && Date.now() - new Date(l.updated) > S.staleDays * 864e5;
+
+function render() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  const n = S.tasks.filter(t => t.user === S.me.id && late(t)).length;
+  const tabs = [['leads', 'Ліди'], ['tasks', 'Задачі'], ['goods', 'Товари'], ['stats', 'Огляд']];
+  $('#nav').innerHTML = tabs.map(([k, t]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${t}${k === 'tasks' && n ? `<b aria-label="прострочено ${n}">${n}</b>` : ''}</button>`).join('');
+  $('#who').textContent = S.me.name + (S.me.boss ? ', керівник' : ''); $('#exit').textContent = demo ? 'Закрити демо' : 'Вийти';
+  $('#demobar').hidden = !demo; if (demo) $('#demobar').innerHTML = `<span>Демо з вигаданими даними. Ви ${S.me.boss ? 'керівник і бачите всіх лідів' : 'менеджер і бачите лише своїх лідів'}.</span><button data-demo="${S.me.boss ? 'U-2' : 'U-1'}">Подивитися як ${S.me.boss ? 'менеджер' : 'керівник'}</button>`;
+  const had = document.activeElement && document.activeElement.id === 'q';
+  $('#main').innerHTML = { leads: vLeads, tasks: vTasks, goods: vGoods, stats: vStats }[tab]();
+  if (had) { const e = $('#q'); if (e) { e.focus(); e.setSelectionRange(q.length, q.length); } }
+  if (openId) { if (L(openId)) drawLead(); else closeLead(); }
+}
+function vLeads() {
+  const f = S.leads.filter(l => !q || [l.company, l.contact, l.country, l.phone, l.email].join(' ').toLowerCase().includes(q.toLowerCase()));
+  const col = s => f.filter(l => l.stage === s).sort((a, b) => b.updated.localeCompare(a.updated));
+  return `<div class="head"><h1>Ліди</h1><input class="search" id="q" type="search" placeholder="Компанія, контакт, країна" aria-label="Пошук лідів" value="${h(q)}"><button class="btn" data-new>Новий лід</button></div>
+  <div class="stages">${S.stages.map(s => `<button data-stage="${s}" aria-pressed="${s === stageOn}">${s} ${col(s).length}</button>`).join('')}</div>
+  <div class="board">${S.stages.map(s => { const c = col(s); return `<section class="col ${s === stageOn ? 'on' : ''}" data-col="${s}"><h2>${s}<span class="num">${c.length}</span></h2><p class="num">${eur(c.reduce((a, l) => a + sum(l.id), 0))}</p>${c.map(card).join('') || `<p class="empty">${q ? 'Нічого не знайдено' : 'Лідів немає'}</p>`}</section>`; }).join('')}</div>`;
+}
+function card(l) {
+  const t = S.tasks.filter(x => x.lead === l.id && late(x)).length;
+  return `<button class="lead" draggable="true" data-lead="${l.id}"><strong>${h(l.company)}</strong><small>${h([l.country, S.me.boss ? user(l.user) : l.contact].filter(Boolean).join(' · '))}</small>
+  <div class="row"><span class="num">${itemsOf(l.id).length ? eur(sum(l.id)) : 'Без товарів'}</span>${t ? `<span class="warn">Прострочено ${t}</span>` : stale(l) ? '<span class="warn">Без руху</span>' : ''}</div></button>`;
+}
+const taskRow = (t, withLead) => `<div class="task ${t.done ? 'done' : ''} ${late(t) ? 'late' : ''}"><button class="check" data-toggle="${t.id}" aria-pressed="${t.done}" aria-label="${t.done ? 'Відкрити знову' : 'Виконано'}: ${h(t.text)}">✓</button><div><span>${h(t.text)}</span>${withLead && t.lead ? `<small><button class="link" data-lead="${t.lead}">${h(L(t.lead).company)}</button></small>` : ''}${S.me.boss || t.user !== S.me.id ? `<small>${h(user(t.user))}</small>` : ''}</div><time>${dm(t.due)}</time></div>`;
+function vTasks() {
+  const o = S.tasks.filter(t => !t.done).sort((a, b) => a.due.localeCompare(b.due)), d = S.tasks.filter(t => t.done).slice(-10);
+  const block = (t, a) => a.length ? `<section class="panel"><h2>${t}</h2>${a.map(x => taskRow(x, true)).join('')}</section>` : '';
+  return `<div class="head"><h1>Задачі</h1><button class="btn" data-newtask>Нова задача</button></div>` + (block('Прострочені', o.filter(late)) + block('На сьогодні', o.filter(t => t.due === S.today)) + block('Далі', o.filter(t => t.due > S.today)) || '<section class="panel"><p class="empty">Відкритих задач немає.</p></section>') + block('Виконані', d);
+}
+function vGoods() {
+  return `<div class="head"><h1>Товари</h1></div><section class="panel"><table><thead><tr><th>Товар</th><th>Одиниця</th><th class="r">Ціна</th></tr></thead><tbody>${S.products.map(p => `<tr><td>${h(p.name)}<small>${h(p.about)}</small></td><td>${h(p.unit)}</td><td class="r num">${eur2(p.price)}</td></tr>`).join('')}</tbody></table></section><p class="empty">Прайс змінюється у вкладці «Товари» Google Таблиці. У вже доданих до ліда товарах ціна лишається попередньою.</p>`;
+}
+function vStats() {
+  const open = S.leads.filter(l => !closed(l)), won = S.leads.filter(l => l.stage === 'Виграно'), lost = S.leads.filter(l => l.stage === 'Програно'), tot = a => a.reduce((x, l) => x + sum(l.id), 0), lt = S.tasks.filter(late).length;
+  const by = S.stages.map(s => { const a = S.leads.filter(l => l.stage === s); return { s, n: a.length, v: tot(a) }; }), max = Math.max(1, ...by.map(b => b.v));
+  const team = S.users.filter(u => S.leads.some(l => l.user === u.id));
+  return `<div class="head"><h1>${S.me.boss ? 'Огляд відділу' : 'Мій огляд'}</h1></div>
+  <div class="kpi"><div><span class="big num">${eur(tot(open))}</span><small>у відкритих лідах</small></div><div><span class="big num">${eur(tot(won))}</span><small>виграно</small></div><div><span class="big num">${won.length + lost.length ? Math.round(won.length / (won.length + lost.length) * 100) + '%' : 'немає'}</span><small>виграних серед закритих</small></div><div><span class="big num ${lt ? 'bad' : ''}">${lt}</span><small>прострочених задач</small></div></div>
+  <div class="two"><section class="panel"><h2>Сума за етапами</h2>${by.map(b => `<div class="bar"><span>${b.s}</span><i style="width:${b.v / max * 100}%"></i><span class="num r">${eur(b.v)}<br><small>${plural(b.n, 'лід', 'ліди', 'лідів')}</small></span></div>`).join('')}</section>
+  <section class="panel"><h2>${S.me.boss ? 'Менеджери' : 'Потребують уваги'}</h2>${S.me.boss ? `<table><thead><tr><th>Імʼя</th><th class="r">Відкриті</th><th class="r">Прострочено</th></tr></thead><tbody>${team.map(u => `<tr><td>${h(u.name)}</td><td class="r num">${eur(tot(open.filter(l => l.user === u.id)))}</td><td class="r num">${S.tasks.filter(t => t.user === u.id && late(t)).length}</td></tr>`).join('')}</tbody></table><h2 style="margin-top:22px">Без руху</h2>` : ''}${open.filter(stale).map(l => `<div class="task"><div><button class="link" data-lead="${l.id}">${h(l.company)}</button><small>${l.stage}${S.me.boss ? ', ' + h(user(l.user)) : ''}</small></div><time>з ${dm(l.updated)}</time></div>`).join('') || '<p class="empty">Усі ліди в роботі.</p>'}</section></div>`;
+}
+
+/* ---- картка ліда ---- */
+let back; function showLead(id) { back = document.activeElement; openId = id; shown = false; drawLead(); $('#shade').hidden = false; $('#drawer').hidden = false; document.body.style.overflow = 'hidden'; $('#drawer').scrollTop = 0; $('#drawer').focus({ preventScroll: true }); }
+function closeLead() { if (!openId) return; openId = null; $('#shade').hidden = $('#drawer').hidden = true; document.body.style.overflow = ''; if (back && back.isConnected) back.focus(); }
+function drawLead() {
+  const l = L(openId), its = itemsOf(l.id), c = closed(l), ts = S.tasks.filter(t => t.lead === l.id).sort((a, b) => a.done - b.done || a.due.localeCompare(b.due)), lg = S.log.filter(x => x.lead === l.id).sort((a, b) => b.at.localeCompare(a.at));
+  $('#drawer').innerHTML = `<div class="top"><h2>${h(l.company)}</h2><button class="x" data-close aria-label="Закрити">×</button></div>
+  <div class="contacts"><span>${h([l.contact, l.country].filter(Boolean).join(', '))}</span>${l.phone ? `<a href="tel:${h(l.phone.replace(/[^\d+]/g, ''))}">${h(l.phone)}</a>` : ''}${l.email ? `<a href="mailto:${encodeURIComponent(l.email)}">${h(l.email)}</a>` : ''}</div>
+  <div class="pair"><label>Етап<select data-setstage>${S.stages.map(s => `<option ${s === l.stage ? 'selected' : ''}>${s}</option>`).join('')}</select></label><label>Відповідальний<select data-assign ${S.me.boss ? '' : 'disabled'}>${S.users.map(u => `<option value="${u.id}" ${u.id === l.user ? 'selected' : ''}>${h(u.name)}</option>`).join('')}</select></label></div>
+  ${l.comment ? `<p class="quote">${h(l.comment)}</p>` : ''}
+  <h3>Товари</h3>${its.length ? `<div class="item h"><span>Товар</span><span class="r">К-сть</span><span class="r">Зн. %</span><span class="r">Сума</span><span></span></div>` : '<p class="empty">Товарів ще немає.</p>'}
+  ${its.map(i => `<div class="item" data-item="${i.id}"><div class="n">${h(i.name)}<small class="num">${eur2(i.price)} за одиницю</small></div><input data-f="qty" type="number" min="1" max="10000" step="1" value="${i.qty}" aria-label="Кількість: ${h(i.name)}" ${c ? 'disabled' : ''}><input data-f="discount" type="number" min="0" max="100" step="any" value="${i.discount}" aria-label="Знижка, %: ${h(i.name)}" ${c ? 'disabled' : ''}><span class="r s num">${eur2(i.sum)}</span>${c ? '<span></span>' : `<button class="del" data-del="${i.id}" aria-label="Прибрати ${h(i.name)}">×</button>`}</div>`).join('')}
+  ${its.length ? `<div class="total"><span>Разом</span><span class="big num">${eur2(sum(l.id))}</span></div>` : ''}
+  ${c ? '<p class="empty">Угоду закрито, тому товари не змінюються.</p>' : `<form class="add" id="f-item"><label>Додати товар<select name="product">${S.products.map(p => `<option value="${p.id}">${h(p.name)}, ${eur2(p.price)}</option>`).join('')}</select></label><div class="g"><label>Кількість<input name="qty" type="number" min="1" max="10000" value="10" required></label><label>Знижка, до ${S.maxDiscount}%<input name="discount" type="number" min="0" max="${S.maxDiscount}" step="any" value="0"></label><button class="btn">Додати</button></div></form>`}
+  <h3>Задачі</h3>${ts.map(t => taskRow(t)).join('') || '<p class="empty">Задач ще немає.</p>'}
+  <form class="add" id="f-task"><label>Нова задача<input name="text" maxlength="200" required></label><div class="g" style="grid-template-columns:1fr auto"><label>Термін<input name="due" type="date" value="${addDays(S.today, 1)}" required></label><button class="btn">Додати</button></div></form>
+  <h3>Історія</h3><form class="add" id="f-note" style="margin:0 0 8px"><label>Нотатка<textarea name="text" maxlength="1000" required></textarea></label><button class="btn ghost" style="background:#fff">Зберегти нотатку</button></form>
+  <ul class="log">${lg.map(x => `<li><small>${when(x.at)}, ${h(x.who)}</small>${h(x.action)}${x.details ? ': ' + h(x.details) : ''}</li>`).join('')}</ul>`;
+}
+function dialog(html, onSubmit) { const d = $('#dlg'); document.body.append($('#toast')); d.innerHTML = html; d.showModal(); d.querySelector('form').onsubmit = async e => { e.preventDefault(); if (await onSubmit(Object.fromEntries(new FormData(e.target)))) d.close(); }; }
+const acts = t => `<div class="acts"><button type="button" class="btn ghost" data-cancel>Скасувати</button><button class="btn">${t}</button></div>`;
+async function setStage(id, stage) {
+  if (L(id).stage === stage) return;
+  if (stage === 'Програно') { dialog(`<h2>Чому програли?</h2><form><label>Причина<input name="reason" maxlength="300" required placeholder="Наприклад: ціна або терміни"></label>${acts('Закрити угоду')}</form>`, d => call({ action: 'lead.stage', id, stage, reason: d.reason }, 'Угоду закрито')); return; }
+  await call({ action: 'lead.stage', id, stage }, stage === 'Виграно' ? 'Угоду виграно' : 'Етап змінено');
+}
+
+/* ---- події ---- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button,#shade'); if (!b) return; const d = b.dataset;
+  if (b.id === 'shade' || 'close' in d) closeLead();
+  else if ('cancel' in d) $('#dlg').close();
+  else if (d.demo) { closeLead(); if (!base) base = seedData(new Date()); demo = d.demo; tab = 'leads'; call({ action: 'state' }); }
+  else if (d.tab) { tab = d.tab; q = ''; render(); scrollTo(0, 0); }
+  else if (d.stage) { stageOn = d.stage; render(); }
+  else if (d.lead) showLead(d.lead);
+  else if (d.toggle) call({ action: 'task.toggle', id: d.toggle });
+  else if (d.del) call({ action: 'item.remove', id: d.del }, 'Товар прибрано');
+  else if ('new' in d) dialog(`<h2>Новий лід</h2><form><label>Компанія<input name="company" maxlength="120" required></label><label>Контактна особа<input name="contact" maxlength="80"></label><div class="pair"><label>Телефон<input name="phone" type="tel" maxlength="30"></label><label>Країна<input name="country" maxlength="60"></label></div><label>Email<input name="email" type="email" maxlength="120"></label><label>Коментар<textarea name="comment" maxlength="1000"></textarea></label>${acts('Створити ліда')}</form>`, async f => { const r = await call(Object.assign({ action: 'lead.create' }, f), 'Ліда створено'); if (r) { stageOn = 'Новий'; $('#dlg').close(); render(); showLead(r.created); } return r; });
+  else if ('newtask' in d) dialog(`<h2>Нова задача</h2><form><label>Що зробити<input name="text" maxlength="200" required></label><label>Лід<select name="lead"><option value="">Без ліда</option>${S.leads.filter(l => !closed(l)).map(l => `<option value="${l.id}">${h(l.company)}</option>`).join('')}</select></label><div class="pair"><label>Термін<input name="due" type="date" value="${S.today}" required></label>${S.me.boss ? `<label>Виконавець<select name="user">${S.users.map(u => `<option value="${u.id}" ${u.id === S.me.id ? 'selected' : ''}>${h(u.name)}</option>`).join('')}</select></label>` : ''}</div>${acts('Додати задачу')}</form>`, f => call(Object.assign({ action: 'task.add', user: S.me.id }, f), 'Задачу додано'));
+  else if (b.id === 'exit') { if (demo) { demo = null; base = null; S = null; closeLead(); start(); } else { const t = store.get(); store.set(''); S = null; closeLead(); showLogin(); post('crm-api', { action: 'logout', token: t }).catch(() => {}); } }
+  else if (b.id === 'again') { $('#f-code').hidden = true; $('#f-email').hidden = false; $('#lmsg').textContent = ''; }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; render(); } });
+document.addEventListener('change', async e => {
+  const t = e.target, id = openId;
+  if ('setstage' in t.dataset) { const v = t.value; t.value = L(id).stage; await setStage(id, v); }
+  else if ('assign' in t.dataset) { if (!await call({ action: 'lead.assign', id, user: t.value }, 'Відповідального змінено')) if (S && openId) t.value = L(id).user; }
+  else if (t.dataset.f) { const r = t.closest('[data-item]'), g = f => r.querySelector(`[data-f=${f}]`).value, ok = await call({ action: 'item.update', id: r.dataset.item, qty: g('qty'), discount: g('discount') }, 'Збережено'); if (!ok && S && openId) drawLead(); }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target, v = () => Object.fromEntries(new FormData(f)); if (f.closest('dialog')) return; e.preventDefault();
+  if (f.id === 'f-item') call(Object.assign({ action: 'item.add', lead: openId }, v()), 'Товар додано');
+  else if (f.id === 'f-task') call(Object.assign({ action: 'task.add', lead: openId, user: S.me.boss ? '' : S.me.id }, v()), 'Задачу додано');
+  else if (f.id === 'f-note') call(Object.assign({ action: 'lead.note', id: openId }, v()), 'Нотатку збережено');
+  else if (f.id === 'f-email' || f.id === 'f-code') {
+    const m = $('#lmsg'), btn = f.querySelector('.btn'); btn.disabled = true; m.textContent = ''; m.className = 'msg';
+    try {
+      const email = $('#f-email').email.value;
+      if (f.id === 'f-email') { const r = await post('crm-login', { action: 'request', email }); if (!r.ok) throw new Error(r.error); m.className = 'msg ok'; m.textContent = r.message; f.hidden = true; $('#f-code').hidden = false; $('#f-code').code.focus(); }
+      else { const r = await post('crm-login', { action: 'verify', email, code: f.code.value }); if (!r.ok) throw new Error(r.error); store.set(r.token); f.reset(); await call({ action: 'state' }); }
+    } catch (x) { m.textContent = x.message; } btn.disabled = false;
+  }
+});
+$('#dlg').addEventListener('close', () => document.body.append($('#toast')));
+document.addEventListener('keydown', e => {
+  if ($('#dlg').open || !openId) return; if (e.key === 'Escape') return closeLead();
+  if (e.key === 'Tab') { const a = [...$('#drawer').querySelectorAll('a,button,input,select,textarea')].filter(x => !x.disabled); const i = a.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); a[a.length - 1].focus(); } else if (!e.shiftKey && i === a.length - 1) { e.preventDefault(); a[0].focus(); } }
+});
+let drag; document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.lead'); if (c) { drag = c.dataset.lead; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag); } });
+document.addEventListener('dragover', e => { const c = e.target.closest('.col'); document.querySelectorAll('.col.over').forEach(x => x !== c && x.classList.remove('over')); if (c && drag) { e.preventDefault(); c.classList.add('over'); } });
+document.addEventListener('drop', e => { const c = e.target.closest('.col'); if (c && drag) { e.preventDefault(); setStage(drag, c.dataset.col); } });
+document.addEventListener('dragend', () => { drag = null; document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); });
+
+function showLogin(m) { $('#app').hidden = true; $('#login').hidden = false; $('#f-code').hidden = true; $('#f-email').hidden = false; $('#lmsg').className = 'msg'; $('#lmsg').textContent = m || ''; }
+async function start() { const p = new URLSearchParams(location.search).get('demo'); if (p && !start.done) { start.done = true; base = seedData(new Date()); demo = p === 'boss' ? 'U-1' : 'U-2'; call({ action: 'state' }); return; } showLogin(); if (store.get()) { if (!await call({ action: 'state' }) && !S) $('#login').hidden = false; } }
+start();
+setInterval(() => { const a = document.activeElement; if (S && !demo && !busy && !openId && !$('#dlg').open && document.visibilityState === 'visible' && !(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) call({ action: 'state' }); }, 60000);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

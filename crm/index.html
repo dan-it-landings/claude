@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лоза і Хміль: напої гуртом для Європи</title>
+<meta name="description" content="Навчальний приклад лендингу з формою, що створює ліда в CRM.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1d4b3a"><link rel="icon" href="app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eeea;--ink:#15251e;--mute:#566a60;--line:#cbd6ce;--green:#1d4b3a;--hop:#c9dc6b;--wine:#8a1f3f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Golos Text',system-ui,sans-serif}
+h1,h2,h3,.d{font-family:'Sofia Sans Extra Condensed','Golos Text',sans-serif;font-weight:800;line-height:.95;margin:0;text-wrap:balance}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--hop);outline-offset:1px;box-shadow:0 0 0 2px var(--ink)}
+.note{background:var(--hop);padding:9px 20px;text-align:center;font-size:15px}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+.hero{background:var(--green);color:#fff}.hero .wrap{padding-top:22px;padding-bottom:64px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:72px}.top .d{font-size:30px}.top a{color:#fff}
+.hero h1{font-size:clamp(56px,10.5vw,138px);max-width:9.5em}.hero p{font-size:20px;max-width:34em;margin:22px 0 30px;color:#dce8e1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;min-height:52px;padding:0 24px;font-weight:600;cursor:pointer;text-decoration:none;background:var(--hop);color:var(--ink)}.btn:hover{background:#d8ea7e}.btn:disabled{opacity:.6}
+.order{display:grid;grid-template-columns:1fr 410px;gap:44px;align-items:start;padding-top:60px;padding-bottom:80px}
+h2{font-size:clamp(40px,5vw,60px);margin-bottom:10px}.order>div>p{color:var(--mute);margin:0 0 22px}
+.p{display:grid;grid-template-columns:1fr auto auto;gap:6px 24px;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.p h3{font-size:32px}.p small{color:var(--mute);font-size:15px;display:block;margin-top:5px}.p .price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step{display:flex;align-items:center;border:1px solid #a9b8af;border-radius:8px;background:#fff;overflow:hidden}.step button{width:44px;height:46px;border:0;background:none;font-size:22px;cursor:pointer}.step button:hover{background:var(--bg)}.step input{width:52px;height:46px;border:0;text-align:center;background:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield;padding:0}.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.list{position:sticky;top:20px;background:#fff;border-radius:14px;padding:26px}.list h2{font-size:40px}
+.rows{margin:14px 0;font-size:16px}.rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.rows .sum{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;align-items:baseline}.rows .sum .d{font-size:36px}.rows p{margin:0;color:var(--mute)}
+form{display:grid;gap:12px}label{font-size:14px;color:var(--mute)}label input,label textarea{display:block;width:100%;margin-top:4px;border:1px solid #a9b8af;border-radius:8px;min-height:46px;padding:9px 12px;color:var(--ink);background:#fff}textarea{min-height:80px;resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px}.err{color:var(--wine);margin:0}.err:empty{display:none}form .btn{background:var(--green);color:#fff}form .btn:hover{background:#143629}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.order{grid-template-columns:1fr;gap:36px;padding-top:42px}.list{position:static;margin:0 -10px;padding:22px 18px}.top{margin-bottom:48px}}
+@media(max-width:520px){.wrap{padding-left:18px;padding-right:18px}.p{grid-template-columns:1fr auto}.p>div:first-child{grid-column:1/-1}.hero .wrap{padding-bottom:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Навчальний приклад DAN.IT: компанія й товари вигадані. Не вводьте справжні контакти.</div>
+<div class="hero"><div class="wrap">
+  <div class="top"><span class="d">Лоза і Хміль</span><a href="app/">Вхід для команди</a></div>
+  <h1>Вино, пиво й мед гуртом до вашого складу</h1>
+  <p>Зберіть замовлення в пакувальному листі. Менеджер передзвонить і порахує доставку у вашу країну.</p>
+  <a class="btn" href="#order">Зібрати замовлення</a>
+</div></div>
+<main class="wrap order" id="order">
+  <div><h2>Що веземо</h2><p>Ціни гуртові, у євро, без доставки. Лише для компаній, 18+.</p><div id="goods"></div></div>
+  <aside class="list"><h2>Пакувальний лист</h2><div class="rows" id="rows" aria-live="polite"></div>
+    <form id="f"><label>Компанія<input name="company" maxlength="120" required></label><label>Контактна особа<input name="contact" maxlength="80" required></label>
+      <div class="pair"><label>Телефон<input name="phone" type="tel" maxlength="30"></label><label>Країна<input name="country" maxlength="60"></label></div>
+      <label>Email<input name="email" type="email" maxlength="120"></label><label>Коментар<textarea name="comment" maxlength="1000"></textarea></label>
+      <label class="hp" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="err" role="alert"></p><button class="btn">Надіслати заявку</button></form>
+    <div id="done" tabindex="-1" hidden><h2>Заявку отримано</h2><p>Вона вже стала лідом у CRM. Менеджер отримав задачу зателефонувати.</p><button class="btn" id="more">Надіслати ще одну</button></div>
+  </aside>
+</main>
+<footer><div class="wrap">Навчальний проєкт курсу «AI-асистент для роботи», DAN.IT Education. Подивитися CRM зсередини: <a href="app/?demo=manager">як менеджер</a> або <a href="app/?demo=boss">як керівник</a>.</div></footer>
+<script>
+/* Адреса вашого n8n. Для власної копії змініть лише цей рядок. */
+const API = 'https://danit-n8n.duckdns.org/webhook/';
+</script>
+<script>
+let goods = [{"id":"P-01","name":"Лоза Біла, сухе","cat":"Вино","unit":"ящик 6 × 0,75 л","price":38,"about":"Легке, з яблуком і лаймом"},{"id":"P-02","name":"Лоза Червона, сухе","cat":"Вино","unit":"ящик 6 × 0,75 л","price":42,"about":"Вишня, слива, пів року в дубі"},{"id":"P-03","name":"Лоза Ігристе, брют","cat":"Вино","unit":"ящик 6 × 0,75 л","price":56,"about":"Класичний метод, 18 місяців"},{"id":"P-04","name":"Хміль Світлий, лагер","cat":"Пиво","unit":"кег 30 л","price":64,"about":"Чистий, з мʼякою гіркотою"},{"id":"P-05","name":"Хміль Бурштиновий, ель","cat":"Пиво","unit":"ящик 24 × 0,33 л","price":29,"about":"Карамель і цитрус"},{"id":"P-06","name":"Мед Липовий, питний","cat":"Мед","unit":"ящик 6 × 0,5 л","price":47,"about":"Липовий мед, 12% міцності"},{"id":"P-07","name":"Мед з терном, питний","cat":"Мед","unit":"ящик 6 × 0,5 л","price":51,"about":"Терпкий, для сирів"}], cart = {}, t0 = Date.now();
+const $ = s => document.querySelector(s), h = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), eur = n => n.toLocaleString('uk-UA') + ' €';
+const post = async b => (await fetch(API + 'crm-lead', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) })).json();
+function draw() { $('#goods').innerHTML = goods.map(p => `<div class="p"><div><h3>${h(p.name)}</h3><small>${h(p.about)}<br>${h(p.unit)}</small></div><span class="price">${eur(p.price)}</span><div class="step"><button type="button" data-d="-1" data-id="${h(p.id)}" aria-label="Менше: ${h(p.name)}">−</button><input type="number" min="0" max="10000" inputmode="numeric" data-id="${h(p.id)}" value="${cart[p.id] || 0}" aria-label="Кількість: ${h(p.name)}"><button type="button" data-d="1" data-id="${h(p.id)}" aria-label="Більше: ${h(p.name)}">+</button></div></div>`).join(''); rows(); }
+function rows() { const a = goods.filter(p => cart[p.id]); $('#rows').innerHTML = a.length ? a.map(p => `<div><span>${h(p.name)} × ${cart[p.id]}</span><span>${eur(p.price * cart[p.id])}</span></div>`).join('') + `<div class="sum"><span>Орієнтовно</span><span class="d">${eur(a.reduce((s, p) => s + p.price * cart[p.id], 0))}</span></div>` : '<p>Поки порожньо. Додайте товари або просто залиште контакти.</p>'; }
+const set = (id, n) => { cart[id] = Math.max(0, Math.min(10000, Math.floor(n) || 0)); const i = document.querySelector(`input[data-id="${id}"]`); if (i) i.value = cart[id]; rows(); };
+$('#goods').onclick = e => { const b = e.target.closest('[data-d]'); if (b) set(b.dataset.id, (cart[b.dataset.id] || 0) + Number(b.dataset.d)); };
+$('#goods').onchange = e => { if (e.target.dataset.id) set(e.target.dataset.id, Number(e.target.value)); };
+$('#f').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, b = f.querySelector('.btn'), d = Object.fromEntries(new FormData(f)), err = $('#err'); err.textContent = '';
+  if (!d.phone.trim() && !d.email.trim()) { err.textContent = 'Залиште телефон або email, щоб ми могли відповісти'; return; }
+  b.disabled = true; b.textContent = 'Надсилаємо…';
+  try { const r = await post(Object.assign(d, { action: 'lead', elapsed: Math.round((Date.now() - t0) / 1000), items: Object.keys(cart).filter(k => cart[k]).map(id => ({ id, qty: cart[id] })) })); if (!r.ok) throw new Error(r.error || ''); f.hidden = true; $('#rows').hidden = true; $('#done').hidden = false; $('#done').focus(); f.reset(); cart = {}; draw(); }
+  catch (x) { err.textContent = x instanceof TypeError || x instanceof SyntaxError || !x.message ? 'Не вдалося надіслати. Спробуйте ще раз за хвилину' : x.message; }
+  b.disabled = false; b.textContent = 'Надіслати заявку';
+};
+$('#more').onclick = () => { $('#f').hidden = $('#rows').hidden = false; $('#done').hidden = true; t0 = Date.now(); };
+draw(); post({ action: 'catalog' }).then(r => { if (r.ok && r.products.length) { goods = r.products; draw(); } }).catch(() => {});
+</script>
+</body></html>
