@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кабінет аналізів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24203a;--soft:#66607f;--line:#dcd8ea;--bg:#f4f2fa;--paper:#fff;--accent:#54399b;--accent-d:#402a7c;--tint:#ebe6f8;--high:#b3321a;--high-bg:#fdece7;--low:#1a5fa8;--low-bg:#e6f0fb;--ok:#2d7350;--ok-bg:#e4f3ea;--warn:#8a5a00;--warn-bg:#fdf1d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}h1{font-size:28px;font-weight:600}h2{font-size:20px;font-weight:600}h3{font-size:16px;font-weight:600}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--accent)}.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.btn.main:hover{background:var(--accent-d)}
+.btn.link{border:0;background:none;color:var(--accent);padding:6px 4px;min-height:36px;text-decoration:underline;text-underline-offset:3px}.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #a48ce0;outline-offset:2px}
+input,select,textarea{border:1px solid #bdb6d3;border-radius:8px;padding:9px 11px;background:#fff;width:100%;min-height:42px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top>div{max-width:1280px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}.who{margin-left:auto;text-align:right;line-height:1.3}.who small{color:var(--soft);display:block}
+.demo{background:var(--ink);color:#fff}.demo>div{max-width:1280px;margin:auto;padding:8px 24px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.demo button{background:none;border:1px solid #7b739c;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;min-height:34px}.demo button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+main{max-width:1280px;margin:auto;padding:28px 24px 64px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px}
+.muted{color:var(--soft)}.small{font-size:14px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.stack{display:grid;gap:20px}.stack>*{min-width:0}
+.st{display:inline-block;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:500;white-space:nowrap}
+.st.review{background:var(--warn-bg);color:var(--warn)}.st.done{background:var(--ok-bg);color:var(--ok)}.st.back,.st.error{background:var(--high-bg);color:var(--high)}.st.reading{background:var(--tint);color:var(--accent)}
+/* вхід */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.login .side{background:var(--accent);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;gap:36px}
+.login .side h1{font-size:clamp(30px,3.6vw,46px);max-width:14ch}.scale{display:grid;gap:22px;max-width:520px}.scale .lbl{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.login .form{display:flex;flex-direction:column;justify-content:center;padding:40px;gap:20px;max-width:480px;width:100%;margin:auto}
+#code{font-size:28px;letter-spacing:.35em;font-weight:600;text-align:center}
+/* шкала норми */
+.rng{position:relative;height:8px;border-radius:4px;background:var(--high-bg);min-width:90px}.rng i{position:absolute;top:0;bottom:0;background:#a9d6bd;border-radius:4px}.rng b{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.cmp .rng{margin:7px 0 3px}
+.side .rng{background:#7b62be}.side .rng i{background:#cfeedd}.side .rng b{background:#fff;height:20px;top:-6px}
+.hi{color:var(--high);font-weight:600}.lo{color:var(--low);font-weight:600}
+/* лікар */
+.doc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:4px}.pts button{width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:48px}
+.pts button:hover{background:var(--tint)}.pts button[aria-current=true]{background:var(--tint);font-weight:600;color:var(--accent-d)}.pts small{display:block;font-weight:400;color:var(--soft)}
+.badge{background:var(--warn);color:#fff;border-radius:10px;padding:0 8px;font-size:13px;font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:last-child>*{border-bottom:0}
+thead th{font-size:14px;font-weight:600;color:var(--soft);background:#faf9fd;white-space:nowrap}
+.cmp th:first-child{position:sticky;left:0;background:var(--paper);z-index:1;min-width:170px;font-weight:500}.cmp thead th:first-child{background:#faf9fd}
+.cmp td{white-space:nowrap}.cmp .last{background:#f8f6fe;font-size:17px}.cmp .n{text-align:right}.cmp td.hi{background:var(--high-bg)}.cmp td.lo{background:var(--low-bg)}.cmp th small{display:block;color:var(--soft);font-weight:400}
+.cmp thead button{border:0;background:none;padding:4px 0;font-weight:600;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.chk{display:inline-flex;gap:8px;align-items:center;margin:0;cursor:pointer;font-weight:400}.chk input{width:18px;min-height:18px;height:18px;accent-color:var(--accent)}
+.list{display:grid;gap:10px}.item{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.item>div:first-child{flex:1 1 260px;min-width:0}
+.note{border-left:4px solid var(--accent);background:var(--tint);padding:12px 16px;border-radius:0 8px 8px 0}
+/* перевірка */
+.rev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}.ph{position:sticky;top:16px;background:#dedaea;border-radius:12px;overflow:auto;max-height:calc(100vh - 32px);min-height:200px;display:grid;place-items:center;border:1px solid var(--line)}
+.ph img{width:100%;display:block;cursor:zoom-in}.ph.z{display:block}.ph.z img{width:220%;max-width:none;cursor:zoom-out}.ph p{padding:24px;text-align:center}
+.ed td{padding:5px 4px}.ed th{padding:8px}.ed input{min-height:38px;padding:6px 8px}.ed .v input{font-weight:600}.ed .x{width:38px}.ed .x button{border:0;background:none;cursor:pointer;font-size:22px;line-height:1;color:var(--soft);width:36px;height:36px;border-radius:6px}.ed .x button:hover{background:var(--high-bg);color:var(--high)}
+.ed tr.dbt{background:var(--warn-bg)}.ed tr.bad .v input{color:var(--high);border-color:var(--high)}.ed table{min-width:560px}
+.g3{display:grid;grid-template-columns:170px 1fr 1fr;gap:12px}
+/* пацієнт */
+.drop{border:2px dashed #a99ccc;border-radius:12px;background:var(--paper);padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.drop.on{background:var(--tint);border-color:var(--accent)}.drop>div:first-child{flex:1 1 280px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;max-width:min(560px,92vw);z-index:20}#toast.err{background:var(--high)}#toast:empty{display:none}
+dialog{border:0;border-radius:12px;padding:24px;width:min(560px,94vw);color:var(--ink)}dialog::backdrop{background:#24203a99}dialog img{width:100%}
+.add{display:grid;grid-template-columns:1.2fr 1.4fr .9fr 1.1fr auto;gap:12px;align-items:end}
+@media(max-width:900px){.login{grid-template-columns:1fr}.login .side{padding:32px 24px;gap:22px}.login .side .scale>:nth-child(n+2){display:none}.login .form{padding:32px 24px;justify-content:start}.doc,.rev{grid-template-columns:minmax(0,1fr)}.ph{position:static;max-height:60vh}.add,.g3{grid-template-columns:1fr}main{padding:20px 16px 56px}.pts{grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);overflow-x:auto}.cmp th:first-child{min-width:130px}.cmp th,.cmp td{padding:9px 10px}.top>div,.demo>div{padding-inline:16px}.top>div{gap:10px;flex-wrap:nowrap}.top .logo{font-size:16px;line-height:1.2}.who{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.st.reading{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.5}}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dlg"></dialog>
+<script>
+/* Адреса вашого n8n. Для своєї копії змініть лише цей рядок. */
+const API = 'https://danit-n8n.duckdns.org/webhook/';
+</script>
+<script>
+/* Ядро, спільне з n8n. У демо-режимі працює прямо на сторінці з вигаданими даними. */
+const Core = (() => {
+/* Ядро «Кабінету аналізів»: однаковий код працює в n8n (вузли Code) і в демо-режимі на сторінці.
+   Функція отримує таблицю і запит, повертає відповідь, список змін для Google Таблиці й листи. */
+const SHEETS = { 'Користувачі': 201, 'Аналізи': 202, 'Показники': 203, 'Довідник': 204, 'Входи': 205, 'Журнал': 206 };
+const ROLES = ['пацієнт', 'лікар', 'адміністратор'];
+const ST = { reading: 'розпізнається', review: 'на перевірці', done: 'підтверджено', back: 'повернуто', error: 'помилка' };
+const CODE_MINUTES = 10, SESSION_DAYS = 7, MAX_TRIES = 10, MAX_UPLOADS = 20, STUCK_MINUTES = 5;
+
+class UserError extends Error {}
+const fail = m => { throw new UserError(m); };
+const clean = (v, n) => String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n || 200);
+const digits = v => String(v || '').replace(/\D/g, '');
+const kyivDay = d => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(d);
+const validDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00Z')) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;
+/* «4,5» → 4.5; «<0,01» чи «не виявлено» числом не є і лишається текстом */
+const toNum = v => { const t = String(v === undefined || v === null ? '' : v).replace(/[\s\u00a0]/g, '').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : ''; };
+
+function sha256(text) {
+  const K = [], H = []; let n = 2;
+  const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+  while (K.length < 64) { let p = true; for (let f = 2; f * f <= n; f++) if (n % f === 0) { p = false; break; } if (p) { if (H.length < 8) H.push(frac(Math.pow(n, 1 / 2))); K.push(frac(Math.pow(n, 1 / 3))); } n++; }
+  const bytes = Array.from(unescape(encodeURIComponent(text)), c => c.charCodeAt(0)), len = bytes.length * 8;
+  bytes.push(128); while (bytes.length % 64 !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push(Math.floor(len / Math.pow(256, i)) & 255);
+  const rot = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < bytes.length; o += 64) {
+    const w = []; for (let i = 0; i < 16; i++) w[i] = (bytes[o + i * 4] << 24) | (bytes[o + i * 4 + 1] << 16) | (bytes[o + i * 4 + 2] << 8) | bytes[o + i * 4 + 3];
+    for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = (w[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + w[i - 7] + (rot(b, 17) ^ rot(b, 19) ^ (b >>> 10))) | 0; }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+/* ---- Таблиця: читання за назвами колонок, зміни збираються в один запит ---- */
+function openDb(valueRanges) {
+  const db = { t: {}, head: {}, last: {}, requests: [] };
+  const names = Object.keys(SHEETS);
+  valueRanges.forEach((vr, k) => {
+    const name = names.find(n => String(vr.range || '').replace(/'/g, '').split('!')[0] === n) || names[k];
+    const v = vr.values || [], head = (v[0] || []).map(String);
+    db.head[name] = head; db.last[name] = Math.max(v.length, 1);
+    db.t[name] = v.map((r, i) => { const o = { _r: i }; head.forEach((h, c) => { o[h] = r[c] === undefined ? '' : r[c]; }); return o; })
+      .slice(1).filter(o => o[head[0]] !== '');
+  });
+  const cell = v => ({ userEnteredValue: typeof v === 'number' ? { numberValue: v } : { stringValue: String(v) } });
+  db.append = (name, o) => {
+    db.requests.push({ appendCells: { sheetId: SHEETS[name], rows: [{ values: db.head[name].map(h => cell(o[h] === undefined ? '' : o[h])) }], fields: 'userEnteredValue' } });
+    const row = Object.assign({}, o, { _r: db.last[name]++ }); db.t[name].push(row); return row;
+  };
+  db.update = (name, row, f) => {
+    for (const h of Object.keys(f)) {
+      const c = db.head[name].indexOf(h); if (c < 0) throw new Error('Немає колонки «' + h + '» у вкладці «' + name + '»');
+      db.requests.push({ updateCells: { start: { sheetId: SHEETS[name], rowIndex: row._r, columnIndex: c }, rows: [{ values: [cell(f[h])] }], fields: 'userEnteredValue' } });
+      row[h] = f[h];
+    }
+  };
+  return db;
+}
+
+
+/* ---- Спільні дії ---- */
+function tools(db, ctx) {
+  const now = ctx.now, iso = now.toISOString(); let p = 80;
+  /* перша частина ID випадкова, решта — порядковий номер у межах одного запиту */
+  const base = ctx.rnd.slice(p, p + 8).toUpperCase(); let seq = 0;
+  const id = prefix => prefix + '-' + base + (seq++ ? '-' + seq : '');
+  const log = (who, action, analysis, details) => db.append('Журнал', { 'Час': iso, 'Хто': who, 'Дія': action, 'Аналіз': analysis || '', 'Деталі': details || '' });
+  return { now, iso, today: kyivDay(now), id, log, mails: [] };
+}
+const active = u => u['Активний'] === 'так';
+const byEmail = (db, email) => db.t['Користувачі'].find(u => String(u['Email']).toLowerCase() === email);
+
+/* ---- 1. Вхід за кодом із пошти ---- */
+function saveEntry(db, k, o) {                      // займаємо прострочений рядок, щоб вкладка не росла
+  const old = db.t['Входи'].find(r => r['Діє до'] < new Date(k.now - 3600e3).toISOString());
+  if (old) db.update('Входи', old, o); else db.append('Входи', o);
+}
+function handleLogin(db, body, ctx) {
+  const k = tools(db, ctx), email = clean(body.email, 120).toLowerCase();
+  const found = email && byEmail(db, email), user = found && active(found) ? found : null;
+  const row = user && db.t['Входи'].find(r => r['Тип'] === 'код' && r['Користувач'] === user['ID']);
+  if (body.action === 'request') {
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) fail('Перевірте адресу пошти');
+    const resp = { ok: true, message: 'Якщо ця адреса є в системі, код прийде на неї за хвилину. Перевірте також «Спам».' };
+    if (!user) return { resp };
+    const until = row && new Date(row['Діє до']).getTime();
+    if (row && until - CODE_MINUTES * 60e3 > k.now - 60e3) return { resp };                 // не частіше ніж раз на хвилину
+    const tries = row && until > k.now - 3600e3 ? Number(row['Спроби']) : 0;
+    if (tries >= MAX_TRIES) return { resp };
+    const code = String(parseInt(ctx.rnd.slice(64, 76), 16) % 1000000).padStart(6, '0');
+    const o = { 'Тип': 'код', 'Користувач': user['ID'], 'Хеш': sha256(user['ID'] + ':' + code), 'Діє до': new Date(k.now.getTime() + CODE_MINUTES * 60e3).toISOString(), 'Спроби': tries };
+    if (row) db.update('Входи', row, o); else saveEntry(db, k, o);
+    k.mails.push({ to: String(user['Email']), subject: 'Код для входу: ' + code,
+      html: '<p>Код для входу в «Кабінет аналізів»:</p><p style="font-size:30px;font-weight:700;letter-spacing:4px;margin:12px 0">' + code + '</p><p>Діє ' + CODE_MINUTES + ' хвилин. Нікому його не передавайте. Якщо ви не входили в кабінет, просто видаліть цей лист.</p>' });
+    return { resp, mails: k.mails };
+  }
+  if (body.action === 'verify') {
+    const bad = 'Код неправильний або прострочений';
+    if (!row || row['Діє до'] < k.iso || !row['Хеш'] || Number(row['Спроби']) >= MAX_TRIES) fail(bad);
+    if (row['Хеш'] !== sha256(user['ID'] + ':' + digits(body.code))) { db.update('Входи', row, { 'Спроби': Number(row['Спроби']) + 1 }); return { resp: { ok: false, error: bad } }; }
+    db.update('Входи', row, { 'Хеш': '', 'Спроби': 0 });
+    const token = ctx.rnd.slice(0, 64);
+    saveEntry(db, k, { 'Тип': 'сесія', 'Користувач': user['ID'], 'Хеш': sha256(token), 'Діє до': new Date(k.now.getTime() + SESSION_DAYS * 864e5).toISOString(), 'Спроби': 0 });
+    k.log(user['ID'], 'Вхід');
+    return { resp: { ok: true, token } };
+  }
+  fail('Невідома дія');
+}
+
+/* ---- 2. Усі дії в кабінетах ---- */
+function handleApi(db, body, ctx) {
+  const k = tools(db, ctx); let me = ctx.demoUser && db.t['Користувачі'].find(u => u['ID'] === ctx.demoUser), session;
+  if (!me) {
+    const token = String(body.token || ''), h = /^[0-9a-f]{64}$/.test(token) ? sha256(token) : '';
+    session = h && db.t['Входи'].find(r => r['Тип'] === 'сесія' && r['Хеш'] === h && r['Діє до'] > k.iso);
+    me = session && db.t['Користувачі'].find(u => u['ID'] === session['Користувач'] && active(u));
+    if (!me) return { resp: { ok: false, auth: false, error: 'Увійдіть ще раз' } };
+  }
+  const role = me['Роль'], myId = me['ID'];
+  const only = (r, m) => { if (role !== r) fail(m || 'Ця дія недоступна для вашої ролі'); };
+  const user = (x, r) => db.t['Користувачі'].find(u => u['ID'] === x && (!r || u['Роль'] === r));
+  /* Хто які аналізи бачить: пацієнт — свої, лікар — своїх пацієнтів, адміністратор — жодних */
+  const patients = role === 'лікар' ? db.t['Користувачі'].filter(u => u['Роль'] === 'пацієнт' && u['Лікар'] === myId) : [];
+  const visible = a => role === 'пацієнт' ? a['Пацієнт'] === myId : patients.some(p => p['ID'] === a['Пацієнт']);
+  const analysis = x => db.t['Аналізи'].find(a => a['ID'] === x && visible(a)) || fail('Аналіз не знайдено');
+  const checkDoctor = x => { if (!x) return ''; const d = user(x, 'лікар'); if (!d || !active(d)) fail('Оберіть лікаря зі списку'); return d['ID']; };
+
+  const actions = {
+    state() {},
+    logout() { if (session) db.update('Входи', session, { 'Хеш': '', 'Діє до': '2000-01-01T00:00:00.000Z' }); },
+    photo() {
+      const a = analysis(body.id); if (!a['Файл']) fail('Для цього аналізу фото немає');
+      k.log(myId, 'Перегляд фото', a['ID']); return { next: 'photo', file: String(a['Файл']) };
+    },
+    upload() {
+      only('пацієнт', 'Завантажувати аналізи може лише пацієнт');
+      const doc = user(me['Лікар'], 'лікар'); if (!doc) fail('Вам ще не призначили лікаря. Зверніться до адміністратора');
+      const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/.exec(String(body.image || '')); if (!m) fail('Потрібне фото у форматі JPG, PNG або WebP');
+      const kind = m[2].startsWith('/9j/') ? 'jpeg' : m[2].startsWith('iVBORw0KGgo') ? 'png' : m[2].startsWith('UklGR') ? 'webp' : '';
+      if (!kind) fail('Файл не схожий на фото'); if (m[2].length > 5e6) fail('Фото завелике. Зробіть його меншим за 3,5 МБ');
+      const dayAgo = new Date(k.now - 864e5).toISOString();
+      if (db.t['Аналізи'].filter(a => a['Пацієнт'] === myId && a['Завантажено'] > dayAgo).length >= MAX_UPLOADS) fail('За добу можна додати до ' + MAX_UPLOADS + ' фото. Спробуйте завтра');
+      const a = db.append('Аналізи', { 'ID': k.id('A'), 'Пацієнт': myId, 'Завантажено': k.iso, 'Дата аналізу': '', 'Назва': '', 'Лабораторія': '', 'Імʼя в бланку': '', 'Статус': ST.reading, 'Файл': '', 'Перевірив': '', 'Перевірено': '', 'Коментар': '', 'Примітка': '' });
+      k.log(myId, 'Завантажено фото', a['ID']);
+      return { next: 'read', analysis: a['ID'], created: a['ID'], mime: 'image/' + kind, data: m[2],
+        dictionary: db.t['Довідник'].map(d => [d['Код'], d['Назва'], d['Одиниця'], d['Синоніми']].join(' | ')).join('\n') };
+    },
+    review() {
+      only('лікар'); const a = analysis(body.id), was = a['Статус'];
+      if (was !== ST.review && was !== ST.done) fail('Цей аналіз зараз не можна підтвердити');
+      const day = String(body.date || ''); if (!validDay(day)) fail('Вкажіть дату аналізу'); if (day > k.today) fail('Дата аналізу не може бути в майбутньому');
+      const list = (Array.isArray(body.items) ? body.items : []).slice(0, 150); if (!list.length) fail('Додайте хоча б один показник');
+      const mine = db.t['Показники'].filter(i => i['Аналіз'] === a['ID'] && !i['Видалено']), kept = new Set(); let changed = 0;
+      list.forEach(x => {
+        const name = clean(x.name, 120), value = clean(x.value, 60); if (!name || !value) fail('У кожному рядку мають бути назва і результат');
+        const from = toNum(x.from), to = toNum(x.to);
+        if ((clean(x.from) && from === '') || (clean(x.to) && to === '')) fail('Межі норми для «' + name + '» мають бути числами'); if (from !== '' && to !== '' && from > to) fail('Нижня межа норми для «' + name + '» більша за верхню');
+        const old = x.id && mine.find(i => i['ID'] === x.id);
+        const f = { 'Показник': name, 'Значення': value, 'Число': toNum(value), 'Одиниця': clean(x.unit, 40), 'Норма від': from, 'Норма до': to };
+        if (!old) { db.append('Показники', Object.assign({ 'ID': k.id('R'), 'Аналіз': a['ID'], 'Код': matchCode(db, name), 'Назва в бланку': '', 'Норма в бланку': '', 'Сумнівно': '', 'Змінив лікар': 'так', 'Видалено': '' }, f)); changed++; return; }
+        kept.add(old['ID']); const diff = {}; Object.keys(f).forEach(h => { if (String(old[h]) !== String(f[h])) diff[h] = f[h]; });
+        if ('Показник' in diff) diff['Код'] = matchCode(db, name);
+        if (Object.keys(diff).length) { diff['Змінив лікар'] = 'так'; changed++; }
+        if (old['Сумнівно']) diff['Сумнівно'] = '';
+        db.update('Показники', old, diff);
+      });
+      mine.filter(i => !kept.has(i['ID'])).forEach(i => { db.update('Показники', i, { 'Видалено': k.iso }); changed++; });
+      db.update('Аналізи', a, { 'Дата аналізу': day, 'Назва': clean(body.title, 120) || 'Аналіз', 'Лабораторія': clean(body.lab, 120), 'Коментар': clean(body.comment, 1500), 'Статус': ST.done, 'Перевірив': myId, 'Перевірено': k.iso });
+      k.log(myId, was === ST.done ? 'Виправлено після підтвердження' : 'Підтверджено', a['ID'], 'Змінено рядків: ' + changed);
+    },
+    'return'() {
+      only('лікар'); const a = analysis(body.id), why = clean(body.reason, 500); if (a['Статус'] !== ST.review) fail('Повернути можна лише аналіз, що чекає на перевірку'); if (!why) fail('Напишіть пацієнту, що не так із фото');
+      db.update('Аналізи', a, { 'Статус': ST.back, 'Примітка': why, 'Перевірив': myId, 'Перевірено': k.iso }); k.log(myId, 'Повернуто пацієнту', a['ID'], why);
+    },
+    'user.add'() {
+      only('адміністратор'); const name = clean(body.name, 80), email = clean(body.email, 120).toLowerCase(), r = body.role;
+      if (!name) fail('Вкажіть імʼя'); if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) fail('Перевірте адресу пошти'); if (!ROLES.includes(r)) fail('Оберіть роль');
+      if (byEmail(db, email)) fail('Користувач із такою поштою вже є');
+      const u = db.append('Користувачі', { 'ID': k.id('U'), 'Імʼя': name, 'Роль': r, 'Email': email, 'Лікар': r === 'пацієнт' ? checkDoctor(body.doctor) : '', 'Активний': 'так', 'Створено': k.iso });
+      k.log(myId, 'Додано користувача', '', u['ID'] + ', ' + r);
+    },
+    'user.assign'() {
+      only('адміністратор'); const u = user(body.id, 'пацієнт') || fail('Пацієнта не знайдено'), d = checkDoctor(body.doctor);
+      db.update('Користувачі', u, { 'Лікар': d }); k.log(myId, 'Призначено лікаря', '', u['ID'] + ' → ' + (d || 'без лікаря'));
+    },
+    'user.active'() {
+      only('адміністратор'); const u = user(body.id) || fail('Користувача не знайдено'); if (u['ID'] === myId) fail('Свій доступ вимкнути не можна');
+      if (!body.on && u['Роль'] === 'лікар' && db.t['Користувачі'].some(p => p['Лікар'] === u['ID'] && active(p))) fail('Спершу передайте пацієнтів цього лікаря іншому');
+      db.update('Користувачі', u, { 'Активний': body.on ? 'так' : 'ні' }); k.log(myId, body.on ? 'Доступ увімкнено' : 'Доступ вимкнено', '', u['ID']);
+    }
+  };
+  if (!Object.prototype.hasOwnProperty.call(actions, body.action)) fail('Невідома дія');
+  const extra = actions[body.action]() || {};
+  if (body.action === 'logout') return { resp: { ok: true } };
+  if (extra.next === 'photo') return { resp: { ok: true }, next: extra };
+
+  const resp = { ok: true, today: k.today, me: { id: myId, name: me['Імʼя'], role } };
+  if (role === 'адміністратор') {
+    resp.users = db.t['Користувачі'].map(u => ({ id: u['ID'], name: u['Імʼя'], role: u['Роль'], email: u['Email'], doctor: u['Лікар'], active: active(u) }));
+  } else {
+    if (role === 'лікар') resp.patients = patients.map(p => ({ id: p['ID'], name: p['Імʼя'], email: p['Email'], active: active(p) }));
+    else { const d = user(me['Лікар'], 'лікар'); resp.doctor = d ? d['Імʼя'] : ''; }
+    const stuck = new Date(k.now - STUCK_MINUTES * 60e3).toISOString();
+    const list = db.t['Аналізи'].filter(visible), show = new Set(list.filter(a => a['Статус'] === ST.done || (role === 'лікар' && a['Статус'] === ST.review)).map(a => a['ID']));
+    resp.analyses = list.map(a => { const lost = a['Статус'] === ST.reading && a['Завантажено'] < stuck, seen = show.has(a['ID']); return {
+      id: a['ID'], patient: a['Пацієнт'], uploaded: a['Завантажено'], status: lost ? ST.error : a['Статус'], note: lost ? 'Розпізнавання не завершилося. Додайте фото ще раз' : a['Примітка'], photo: !!a['Файл'],
+      date: seen ? a['Дата аналізу'] : '', title: seen ? a['Назва'] : '', lab: seen ? a['Лабораторія'] : '', comment: seen ? a['Коментар'] : '', nameOnForm: role === 'лікар' && seen ? a['Імʼя в бланку'] : '', checked: a['Перевірено'] }; });
+    resp.items = db.t['Показники'].filter(i => !i['Видалено'] && show.has(i['Аналіз'])).map(i => ({ id: i['ID'], analysis: i['Аналіз'], code: i['Код'], name: i['Показник'], value: String(i['Значення']), num: i['Число'], unit: i['Одиниця'], from: i['Норма від'], to: i['Норма до'],
+      raw: i['Назва в бланку'], norm: i['Норма в бланку'], doubt: !!i['Сумнівно'], edited: i['Змінив лікар'] === 'так' }));
+  }
+  if (extra.created) resp.created = extra.created;
+  return { resp, next: extra.next ? extra : null };
+}
+
+/* ---- 3. Запис того, що прочитав Claude ---- */
+const norm = s => String(s).toLowerCase().replace(/[\s.,()«»"'ʼ’-]+/g, ' ').trim();
+function matchCode(db, name) {
+  const n = norm(name), d = db.t['Довідник'].find(x => [x['Назва']].concat(String(x['Синоніми']).split(';')).some(v => norm(v) === n)); return d ? d['Код'] : '';
+}
+function handleRecognized(db, body, ctx) {
+  const k = tools(db, ctx), a = db.t['Аналізи'].find(x => x['ID'] === body.analysis); if (!a || a['Статус'] !== ST.reading) return { resp: { ok: true } };
+  const file = body.file ? { 'Файл': body.file } : {}, bad = note => { db.update('Аналізи', a, Object.assign({ 'Статус': ST.error, 'Примітка': note }, file)); k.log('Система', 'Не розпізнано', a['ID'], clean(body.error, 300) || note); return { resp: { ok: true } }; };
+  if (body.error || !body.result) return bad('Не вдалося прочитати фото. Спробуйте додати його ще раз');
+  const r = body.result, rows = (Array.isArray(r.items) ? r.items : []).filter(i => clean(i.name) && clean(i.value)).slice(0, 150);
+  if (!r.is_lab_report || !rows.length) return bad('На фото не видно результатів аналізу. Зробіть чіткий знімок усього бланка');
+  rows.forEach(i => {
+    const d = db.t['Довідник'].find(x => x['Код'] === i.code), value = clean(i.value, 60);
+    db.append('Показники', { 'ID': k.id('R'), 'Аналіз': a['ID'], 'Код': d ? d['Код'] : matchCode(db, i.name), 'Показник': d ? d['Назва'] : clean(i.name, 120), 'Назва в бланку': clean(i.name, 120), 'Значення': value, 'Число': toNum(value), 'Одиниця': clean(i.unit, 40),
+      'Норма від': toNum(i.ref_low), 'Норма до': toNum(i.ref_high), 'Норма в бланку': clean(i.ref_text, 120), 'Сумнівно': i.uncertain ? 'так' : '', 'Змінив лікар': '', 'Видалено': '' });
+  });
+  const day = String(r.date || '');
+  db.update('Аналізи', a, Object.assign({ 'Дата аналізу': validDay(day) && day <= k.today ? day : '', 'Назва': clean(r.title, 120), 'Лабораторія': clean(r.lab, 120), 'Імʼя в бланку': clean(r.patient_name, 120), 'Статус': ST.review, 'Примітка': '' }, file));
+  k.log('Система', 'Розпізнано', a['ID'], 'Показників: ' + rows.length); return { resp: { ok: true } };
+}
+
+function run(handler, valueRanges, body, ctx) {
+  const db = openDb(valueRanges);
+  try { const r = handler(db, body && typeof body === 'object' ? body : {}, ctx); return { resp: r.resp, requests: db.requests, mails: r.mails || [], next: r.next || null, db }; }
+  catch (e) { if (e instanceof UserError) return { resp: { ok: false, error: e.message }, requests: [], mails: [], next: null, db }; throw e; }
+}
+
+/* Вигадані дані. Дати рахуються від сьогодні, тому демо завжди «свіже». */
+function seedData(now, emails) {
+  const at = d => new Date(now - d * 864e5).toISOString(), day = d => kyivDay(new Date(now - d * 864e5));
+  const T = {};
+  T['Користувачі'] = [['ID', 'Імʼя', 'Роль', 'Email', 'Лікар', 'Активний', 'Створено'],
+    ['U-1', 'Дарина Савчук', 'адміністратор', emails[0], '', 'так', at(200)], ['U-2', 'Павло Гнатюк', 'лікар', emails[1], '', 'так', at(200)], ['U-3', 'Леся Коваль', 'лікар', 'lesia.koval@klinika.example', '', 'так', at(190)],
+    ['U-4', 'Олена Мороз', 'пацієнт', emails[2], 'U-2', 'так', at(180)], ['U-5', 'Тарас Бондар', 'пацієнт', 'taras.bondar@mail.example', 'U-2', 'так', at(120)], ['U-6', 'Ніна Шевчук', 'пацієнт', 'nina.shevchuk@mail.example', '', 'так', at(3)]];
+  T['Довідник'] = [['Код', 'Назва', 'Одиниця', 'Синоніми'],
+    ['HGB', 'Гемоглобін', 'г/л', 'HGB; Hb; Hemoglobin; Гемоглобин'], ['RBC', 'Еритроцити', '10¹²/л', 'RBC; Red blood cells; Эритроциты'], ['HCT', 'Гематокрит', '%', 'HCT; Hematocrit'], ['WBC', 'Лейкоцити', '10⁹/л', 'WBC; White blood cells; Лейкоциты'],
+    ['PLT', 'Тромбоцити', '10⁹/л', 'PLT; Platelets; Тромбоциты'], ['ESR', 'ШОЕ', 'мм/год', 'ESR; СОЭ; Швидкість осідання еритроцитів'], ['GLU', 'Глюкоза', 'ммоль/л', 'GLU; Glucose; Глюкоза крові'], ['HBA1C', 'Глікований гемоглобін', '%', 'HbA1c; Глікозильований гемоглобін'],
+    ['CHOL', 'Холестерин загальний', 'ммоль/л', 'CHOL; Total cholesterol; Загальний холестерин; Холестерол загальний'], ['LDL', 'Холестерин ЛПНЩ', 'ммоль/л', 'LDL; ЛПНЩ; LDL-C'], ['HDL', 'Холестерин ЛПВЩ', 'ммоль/л', 'HDL; ЛПВЩ; HDL-C'], ['TG', 'Тригліцериди', 'ммоль/л', 'TG; Triglycerides'],
+    ['ALT', 'АЛТ', 'Од/л', 'ALT; АлАТ; Аланінамінотрансфераза'], ['AST', 'АСТ', 'Од/л', 'AST; АсАТ; Аспартатамінотрансфераза'], ['CREA', 'Креатинін', 'мкмоль/л', 'CREA; Creatinine'], ['UREA', 'Сечовина', 'ммоль/л', 'UREA; Urea'], ['BIL', 'Білірубін загальний', 'мкмоль/л', 'TBIL; Total bilirubin'],
+    ['CRP', 'С-реактивний білок', 'мг/л', 'CRP; СРБ; C-reactive protein'], ['FER', 'Феритин', 'нг/мл', 'Ferritin; FER'], ['FE', 'Залізо сироваткове', 'мкмоль/л', 'Iron; Fe; Залізо'], ['TSH', 'ТТГ', 'мМО/л', 'TSH; Тиреотропний гормон'], ['VITD', 'Вітамін D (25-OH)', 'нг/мл', '25-OH; Vitamin D; Вітамін D']];
+  const REF = { HGB: [120, 150], RBC: [3.8, 5.1], WBC: [4, 9], PLT: [150, 400], ESR: [2, 15], GLU: [4.1, 5.9], CHOL: ['', 5.2], ALT: ['', 35], AST: ['', 35], CREA: [53, 97], FER: [15, 150], TSH: [0.4, 4], VITD: [30, 100] };
+  T['Аналізи'] = [['ID', 'Пацієнт', 'Завантажено', 'Дата аналізу', 'Назва', 'Лабораторія', 'Імʼя в бланку', 'Статус', 'Файл', 'Перевірив', 'Перевірено', 'Коментар', 'Примітка']];
+  T['Показники'] = [['ID', 'Аналіз', 'Код', 'Показник', 'Назва в бланку', 'Значення', 'Число', 'Одиниця', 'Норма від', 'Норма до', 'Норма в бланку', 'Сумнівно', 'Змінив лікар', 'Видалено']];
+  let n = 1;
+  const add = (id, who, name, d, title, vals, comment) => {
+    T['Аналізи'].push([id, who, at(d - 1), day(d), title, 'Лабораторія «Крапля»', name, 'підтверджено', '', 'U-2', at(d - 1), comment, '']);
+    Object.keys(vals).forEach(c => { const x = T['Довідник'].find(r => r[0] === c), [a, b] = REF[c], v = vals[c]; T['Показники'].push(['R-' + n++, id, c, x[1], x[1], String(v).replace('.', ','), v, x[2], a, b, a === '' ? 'до ' + String(b).replace('.', ',') : String(a).replace('.', ',') + ' – ' + String(b).replace('.', ','), '', '', '']); });
+  };
+  add('A-101', 'U-4', 'Мороз Олена', 168, 'Загальний аналіз і біохімія', { HGB: 104, RBC: 3.6, WBC: 6.2, PLT: 312, ESR: 18, GLU: 5.1, CHOL: 5.8, ALT: 22, AST: 19, CREA: 68, FER: 7, VITD: 18 }, 'Повторити аналіз за два місяці.');
+  add('A-102', 'U-4', 'Мороз Олена', 101, 'Загальний аналіз і біохімія', { HGB: 114, RBC: 3.9, WBC: 5.8, PLT: 298, ESR: 14, GLU: 5.3, CHOL: 5.6, ALT: 24, AST: 21, CREA: 70, FER: 13, VITD: 26 }, 'Бачу позитивну динаміку. Обговоримо на прийомі.');
+  add('A-103', 'U-4', 'Мороз Олена', 40, 'Загальний аналіз і біохімія', { HGB: 122, RBC: 4.1, WBC: 6.4, PLT: 287, ESR: 11, GLU: 5.2, CHOL: 5.4, ALT: 21, AST: 20, CREA: 69, FER: 24, TSH: 2.1, VITD: 34 }, 'Наступний контроль за місяць.');
+  add('A-104', 'U-5', 'Бондар Тарас', 96, 'Біохімія', { GLU: 6.4, CHOL: 6.1, ALT: 48, AST: 37, CREA: 88 }, 'Повторити натще.');
+  add('A-105', 'U-5', 'Бондар Тарас', 33, 'Біохімія', { GLU: 6.0, CHOL: 5.7, ALT: 39, AST: 33, CREA: 86 }, '');
+  T['Входи'] = [['Тип', 'Користувач', 'Хеш', 'Діє до', 'Спроби']];
+  T['Журнал'] = [['Час', 'Хто', 'Дія', 'Аналіз', 'Деталі']];
+  return T;
+}
+
+return { run, handleApi, handleRecognized, seedData, SHEETS };
+})();
+</script>
+<script>
+const $ = s => document.querySelector(s), app = $('#app');
+const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const day = s => s ? s.slice(0, 10).split('-').reverse().join('.') : 'без дати';
+const local = iso => { const d = new Date(iso); return d.toLocaleDateString('uk-UA') + ', ' + d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }); };
+const fmt = n => String(Math.round(n * 1000) / 1000).replace('.', ',').replace('-', '−');
+const css = { 'розпізнається': 'reading', 'на перевірці': 'review', 'підтверджено': 'done', 'повернуто': 'back', 'помилка': 'error' };
+const label = { 'розпізнається': 'Читаємо фото', 'на перевірці': 'Перевіряє лікар', 'підтверджено': 'Підтверджено', 'повернуто': 'Потрібне нове фото', 'помилка': 'Не вдалося прочитати' };
+const store = { get() { try { return localStorage.getItem('analizy') } catch (e) { return this.v } }, set(v) { this.v = v; try { v ? localStorage.setItem('analizy', v) : localStorage.removeItem('analizy') } catch (e) {} } };
+let S = null, V = {}, demo = null, timer, tt;
+function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = err ? 'err' : ''; clearTimeout(tt); tt = setTimeout(() => t.textContent = '', err ? 7000 : 3500); }
+
+/* ---- Звʼязок із сервером або демо ---- */
+async function send(path, body) {
+  let r; try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }) } catch (e) { throw new Error('Немає звʼязку із сервером. Перевірте інтернет і спробуйте ще раз') }
+  if (/^image\//.test(r.headers.get('content-type') || '')) return r.blob();
+  let j; try { j = await r.json() } catch (e) { throw new Error('Сервер не відповів. Спробуйте за хвилину') }
+  if (j.auth === false) { store.set(null); S = null; clearTimeout(timer); login(); throw new Error('Сесію завершено. Увійдіть ще раз') }
+  if (!j.ok) throw new Error(j.error || 'Щось пішло не так'); return j;
+}
+const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(100)), b => b.toString(16).padStart(2, '0')).join('');
+function demoRun(handler, body) {
+  const o = Core.run(handler, Object.keys(Core.SHEETS).map(n => ({ range: n + '!A1', values: demo.t[n] })), body, { now: new Date(), rnd: rnd(), demoUser: demo.user });
+  if (o.resp.ok) for (const n in Core.SHEETS) { const hd = o.db.head[n]; demo.t[n] = [hd, ...o.db.t[n].map(r => hd.map(x => r[x] ?? ''))] }
+  return o;
+}
+function sampleResult() {
+  const d = new Date(); d.setDate(d.getDate() - 2); const row = (name, code, value, unit, ref_low, ref_high, uncertain) => ({ name, code, value, unit, ref_low, ref_high, ref_text: ref_low ? ref_low + ' – ' + ref_high : 'до ' + ref_high, uncertain: !!uncertain });
+  return { is_lab_report: true, date: d.toISOString().slice(0, 10), title: 'Загальний аналіз і біохімія', lab: 'Лабораторія «Крапля»', patient_name: 'Мороз Олена', items: [row('Гемоглобін (HGB)', 'HGB', '127', 'г/л', '120', '150'), row('Еритроцити', 'RBC', '4,25', '10^12/л', '3,8', '5,1'), row('Лейкоцити', 'WBC', '9,8', '10^9/л', '4,0', '9,0'), row('СОЭ', 'ESR', '9', 'мм/год', '2', '15'), row('Глюкоза', 'GLU', '5,4', 'ммоль/л', '4,1', '5,9', true), row('Холестерин загальний', 'CHOL', '5,1', 'ммоль/л', '', '5,2'), row('Феритин', 'FER', '38', 'нг/мл', '15', '150'), row('С-реактивний білок', 'CRP', '< 0,6', 'мг/л', '', '5,0'), row('Вітамін D (25-OH)', 'VITD', '36', 'нг/мл', '30', '100')] };
+}
+function samplePhoto() {
+  const r = sampleResult(), c = document.createElement('canvas'); c.width = 900; c.height = 760; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 760); g.fillStyle = '#222';
+  const w = (s, x, y, f) => { g.font = (f || '') + ' 22px Arial'; g.fillText(s, x, y) }; w(r.lab, 40, 60, 'bold'); w('Пацієнт: ' + r.patient_name, 40, 100); w('Дата взяття: ' + day(r.date), 40, 132); w(r.title, 40, 190, 'bold');
+  [['Показник', 'Результат', 'Од.', 'Норма'], ...r.items.map(i => [i.name, i.value, i.unit, i.ref_text])].forEach((q, i) => { q.forEach((t, k) => w(t, [40, 390, 540, 710][k], 250 + i * 46, i ? '' : 'bold')); g.fillRect(40, 262 + i * 46, 820, 1) }); return c.toDataURL('image/jpeg', .85);
+}
+async function api(action, body = {}) {
+  if (!demo) return send('analizy-api', { token: store.get(), action, ...body });
+  await new Promise(r => setTimeout(r, 120)); const o = demoRun(Core.handleApi, { action, ...body }); if (!o.resp.ok) throw new Error(o.resp.error);
+  if (o.next && o.next.next === 'photo') return demo.photos[o.next.file];
+  if (o.next && o.next.next === 'read') { const id = o.next.analysis; demo.photos[id] = body.image; setTimeout(() => { if (demo) demoRun(Core.handleRecognized, { analysis: id, file: id, result: sampleResult() }) }, 2500) }
+  return o.resp;
+}
+async function act(btn, action, body, ok) {
+  if (btn) btn.disabled = true;
+  try { S = await api(action, body); if (ok) toast(ok); return S } catch (e) { toast(e.message, true); return null } finally { if (btn) btn.disabled = false }
+}
+
+/* ---- Вхід ---- */
+const mark = c => `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="12" width="28" height="6" rx="3" fill="${c}" opacity=".35"/><rect x="8" y="12" width="13" height="6" rx="3" fill="${c}"/><rect x="13" y="5" width="4" height="20" rx="2" fill="${c}"/></svg>`;
+const bar = (l, w, p) => `<div class="rng" aria-hidden="true"><i style="left:${l}%;width:${w}%"></i><b style="left:${p}%"></b></div>`;
+function login(step, email = '') {
+  clearTimeout(timer); demo = null; const sc = (n, v, l, w, p) => `<div><div class="lbl"><span>${n}</span><strong>${v}</strong></div>${bar(l, w, p)}</div>`;
+  app.innerHTML = `<div class="login"><section class="side"><div class="logo">${mark('#fff')} Кабінет аналізів</div><h1>Усі ваші аналізи в одній таблиці</h1><div class="scale">${sc('Гемоглобін', '127 г/л', 30, 45, 40)}${sc('Феритин', '38 нг/мл', 15, 60, 27)}${sc('Вітамін D', '28,5 нг/мл', 34, 55, 31)}</div></section>
+  <section class="form">${step ? `<h2>Введіть код із листа</h2><p class="muted">${h(step)}</p><form id="f2" class="stack"><div><label for="code">Код, 6 цифр</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div><button class="btn main">Увійти</button></form><button class="btn link" id="again">Інша адреса або новий код</button>`
+    : `<h2>Вхід до кабінету</h2><p class="muted">Надішлемо одноразовий код на вашу пошту. Пароль не потрібен.</p><form id="f1" class="stack"><div><label for="email">Електронна пошта</label><input id="email" type="email" autocomplete="email" required value="${h(email)}"></div><button class="btn main">Отримати код</button></form><div><button class="btn link" id="demo">Подивитися демо без входу</button></div>`}
+  <p class="small muted">Навчальний застосунок. Завантажуйте лише вигадані аналізи, без даних справжніх людей.</p></section></div>`;
+  if (step) {
+    $('#code').focus(); $('#again').onclick = () => login('', email);
+    $('#f2').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f2 button'); b.disabled = true; try { const r = await send('analizy-login', { action: 'verify', email, code: $('#code').value }); store.set(r.token); await open() } catch (x) { toast(x.message, true); b.disabled = false } };
+  } else {
+    $('#demo').onclick = () => { demo = { t: Core.seedData(new Date(), ['admin@klinika.example', 'likar@klinika.example', 'olena.moroz@mail.example']), photos: {}, user: 'U-4' };
+      const o = demoRun(Core.handleApi, { action: 'upload', image: samplePhoto() }), id = o.next.analysis; demo.photos[id] = samplePhoto(); demoRun(Core.handleRecognized, { analysis: id, file: id, result: sampleResult() }); demo.user = 'U-2'; open() };
+    $('#f1').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f1 button'), m = $('#email').value.trim(); b.disabled = true; try { const r = await send('analizy-login', { action: 'request', email: m }); login(r.message, m) } catch (x) { toast(x.message, true); b.disabled = false } };
+  }
+}
+async function open() { V = {}; try { S = await api('state'); draw() } catch (e) { if (!$('.login')) login(); toast(e.message, true) } }
+function shell(html) {
+  const d = [['U-4', 'Пацієнт'], ['U-2', 'Лікар'], ['U-1', 'Адміністратор']];
+  app.innerHTML = (demo ? `<div class="demo"><div><span>Демо з вигаданими даними. Дивитися як:</span>${d.map(x => `<button data-as="${x[0]}" aria-pressed="${demo.user === x[0]}">${x[1]}</button>`).join('')}</div></div>` : '') +
+    `<header class="top"><div><div class="logo">${mark('#54399b')} Кабінет аналізів</div><div class="who">${h(S.me.name)}<small>${h(S.me.role)}</small></div><button class="btn" id="out">Вийти</button></div></header><main>${html}</main>`;
+  $('#out').onclick = async () => { if (!demo) { try { await api('logout') } catch (e) {} store.set(null) } S = null; login() };
+  document.querySelectorAll('[data-as]').forEach(b => b.onclick = () => { demo.user = b.dataset.as; open() });
+}
+function draw() { ({ 'пацієнт': patient, 'лікар': doctor, 'адміністратор': admin })[S.me.role](); poll() }
+/* Поки фото читається, оновлюємо стан. Під час редагування сторінку не чіпаємо */
+function poll() { clearTimeout(timer); if (S && S.analyses && S.analyses.some(a => a.status === 'розпізнається') && !V.review) timer = setTimeout(async () => { try { const n = await api('state'); if (V.review) return; const chg = JSON.stringify(n.analyses) !== JSON.stringify(S.analyses); S = n; chg ? draw() : poll() } catch (e) { poll() } }, 3000) }
+
+/* ---- Таблиця порівняння ---- */
+const sup = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+const unitKey = u => String(u).toLowerCase().replace(/[⁰¹²³⁴-⁹]/g, c => sup[c]).replace(/[\s^*×x·]/g, '').replace(/^10(?=\d+\/)/, '10e');
+const flag = i => i.num === '' ? '' : i.to !== '' && i.num > i.to ? 'hi' : i.from !== '' && i.num < i.from ? 'lo' : '';
+const mk = f => f === 'hi' ? '<span aria-label="вище норми">↑</span> ' : f === 'lo' ? '<span aria-label="нижче норми">↓</span> ' : '';
+const refTxt = i => i.from !== '' && i.to !== '' ? fmt(i.from) + ' – ' + fmt(i.to) : i.to !== '' ? 'до ' + fmt(i.to) : i.from !== '' ? 'від ' + fmt(i.from) : 'немає';
+function position(i) {
+  if (i.num === '' || (i.from === '' && i.to === '')) return ''; const lo = i.from === '' ? 0 : i.from, hi = i.to === '' ? Math.max(i.from * 2, i.num * 1.1) : i.to, w = hi - lo || 1, a = i.from === '' ? Math.min(0, i.num) : lo - w * .5, b = i.to === '' ? hi : hi + w * .5, p = x => Math.max(2, Math.min(98, (x - a) / (b - a) * 100));
+  return bar(p(lo), p(hi) - p(lo), p(i.num));
+}
+function spark(c) {
+  const p = c.filter(x => x && x.num !== ''); if (p.length < 2) return ''; const ref = p[p.length - 1], xs = [...p.map(x => x.num), ...[ref.from, ref.to].filter(x => x !== '')], a = Math.min(...xs), b = Math.max(...xs), y = v => 27 - (v - a) / (b - a || 1) * 22;
+  const t0 = +new Date(p[0].date), t1 = +new Date(ref.date), x = q => t1 > t0 ? 5 + (new Date(q.date) - t0) / (t1 - t0) * 100 : 5, top = ref.to === '' ? 2 : y(ref.to), bot = ref.from === '' ? 30 : y(ref.from);
+  return `<svg width="112" height="32" viewBox="0 0 112 32" role="img" aria-label="Зміни від ${fmt(p[0].num)} до ${fmt(ref.num)}"><rect x="0" y="${top}" width="112" height="${Math.max(1, bot - top)}" fill="#dcefe4"/><polyline points="${p.map(q => x(q) + ',' + y(q.num)).join(' ')}" fill="none" stroke="#54399b" stroke-width="2"/>${p.map((q, k) => `<circle cx="${x(q)}" cy="${y(q.num)}" r="${k === p.length - 1 ? 4 : 2.5}" fill="${flag(q) ? (flag(q) === 'hi' ? '#b3321a' : '#1a5fa8') : '#54399b'}"/>`).join('')}</svg>`;
+}
+function compare(pid) {
+  const done = S.analyses.filter(a => a.patient === pid && a.status === 'підтверджено').sort((a, b) => b.date.localeCompare(a.date) || b.uploaded.localeCompare(a.uploaded));
+  if (!done.length) return `<div class="panel muted">Підтверджених аналізів ще немає.</div>`;
+  const rows = new Map(); done.forEach((a, k) => S.items.filter(i => i.analysis === a.id).forEach(i => { const key = (i.code || i.name.toLowerCase().trim()) + '|' + unitKey(i.unit); if (!rows.has(key)) rows.set(key, { i, c: [] }); rows.get(key).c[k] = rows.get(key).c[k] || { ...i, date: a.date } }));
+  let list = [...rows.values()]; const all = list.length, off = r => { const l = r.c.find(Boolean); return !!flag(l) }; const nOff = list.filter(off).length; if (V.only) list = list.filter(off);
+  return `<div class="row" style="justify-content:space-between"><h2>Порівняння показників</h2><label class="chk"><input type="checkbox" id="only" ${V.only ? 'checked' : ''}> Лише поза нормою (${nOff} з ${all})</label></div>
+  <div class="tw" tabindex="0" role="region" aria-label="Порівняння показників"><table class="cmp"><thead><tr><th>Показник</th>${done.map(a => `<th class="n"><button data-open="${a.id}" title="Відкрити аналіз">${day(a.date)}</button></th>`).join('').replace('</th>', '</th><th class="n">Зміна</th>')}<th>Відносно норми</th><th>Динаміка</th></tr></thead><tbody>
+  ${list.map(r => { const c = Array.from({ length: done.length }, (_, k) => r.c[k]), [cur, ...prev] = c, was = prev.find(Boolean), ref = c.find(Boolean); let d = '';
+    if (cur && was && cur.num !== '' && was.num !== '') { const x = cur.num - was.num; d = Math.abs(x) < 1e-9 ? 'без змін' : (x > 0 ? '+' : '') + fmt(x) }
+    return `<tr><th scope="row">${h(r.i.name)}<small>${h(r.i.unit)}</small></th>${c.map((x, k) => (x ? `<td class="n ${flag(x)} ${k ? '' : 'last'}">${mk(flag(x))}${h(x.value)}</td>` : `<td class="n muted ${k ? '' : 'last'}"><span aria-label="не здавали">·</span></td>`) + (k ? '' : `<td class="n muted">${d}</td>`)).join('')}<td><div class="small muted">норма ${refTxt(ref)}</div>${position(ref)}</td><td>${spark([...c].reverse())}</td></tr>` }).join('') || `<tr><td colspan="${done.length + 4}">Усі останні показники в межах норми з бланка.</td></tr>`}
+  </tbody></table></div><p class="small muted">«Зміна» рахується до попереднього аналізу, де був цей показник. Норма взята з бланка лабораторії. Показники в різних одиницях стоять окремими рядками.</p>`;
+}
+function bindCompare() { const o = $('#only'); if (o) o.onchange = () => { V.only = o.checked; draw() }; document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => details(b.dataset.open)) }
+async function photo(id, box) { try { const r = await api('photo', { id }), u = typeof r === 'string' ? r : URL.createObjectURL(r); if (!box.isConnected) return; box.innerHTML = ''; const im = new Image(); im.alt = 'Фото бланка аналізу'; im.src = u; box.append(im); im.onclick = () => box.classList.toggle('z') } catch (e) { box.innerHTML = `<p>${h(e.message)}</p>` } }
+function details(id) {
+  const a = S.analyses.find(x => x.id === id), d = $('#dlg');
+  d.innerHTML = `<div class="stack"><div><h2>${h(a.title)}</h2><p class="muted">${day(a.date)}${a.lab ? ', ' + h(a.lab) : ''}</p></div>${a.comment ? `<div class="note"><h3>Коментар лікаря</h3><p>${h(a.comment)}</p></div>` : ''}${a.photo ? '<div class="ph" style="position:static;max-height:50vh"><p>Відкриваємо фото…</p></div>' : '<p class="muted">Для цього аналізу фото немає.</p>'}<div class="row"><button class="btn main" id="cls">Закрити</button>${S.me.role === 'лікар' ? '<button class="btn" id="fix">Виправити показники</button>' : ''}</div></div>`;
+  d.showModal(); $('#cls').onclick = () => d.close(); if ($('#fix')) $('#fix').onclick = () => { d.close(); V.review = id; draw() }; if (a.photo) photo(id, d.querySelector('.ph'));
+}
+
+/* ---- Пацієнт ---- */
+function patient() {
+  const list = [...S.analyses].sort((a, b) => b.uploaded.localeCompare(a.uploaded));
+  shell(`<div class="stack"><div><h1>Мої аналізи</h1><p class="muted">${S.doctor ? 'Ваш лікар: ' + h(S.doctor) : 'Лікаря ще не призначено. Щойно адміністратор це зробить, ви зможете додавати фото.'}</p></div>
+  ${S.doctor ? `<div class="drop" id="drop"><div><h2>Додати результат</h2><p class="muted">Сфотографуйте бланк повністю, при рівному світлі. Показники прочитаються самі, а лікар їх перевірить.</p></div><button class="btn main" id="pick">Обрати або зробити фото</button><input type="file" id="file" accept="image/*" hidden></div>` : ''}
+  <div class="list">${list.map(a => `<div class="item"><div><h3>${a.status === 'підтверджено' ? h(a.title) + ' від ' + day(a.date) : 'Фото від ' + local(a.uploaded)}</h3>${a.comment ? `<p>${h(a.comment)}</p>` : ''}${a.note ? `<p class="hi">${h(a.note)}</p>` : ''}</div><span class="st ${css[a.status]}">${label[a.status]}</span>${a.status === 'підтверджено' ? `<button class="btn" data-open="${a.id}">Відкрити</button>` : ''}</div>`).join('') || '<div class="panel muted">Тут з’являться ваші аналізи. Почніть із фото бланка.</div>'}</div>
+  ${compare(S.me.id)}<p class="small muted">Стрілки ↑ і ↓ показують, що число вище чи нижче норми в бланку. Що це означає саме для вас, пояснить лікар.</p></div>`);
+  bindCompare(); if (!S.doctor) return; const f = $('#file'), z = $('#drop'); $('#pick').onclick = () => f.click(); f.onchange = () => f.files[0] && add(f.files[0]);
+  z.ondragover = e => { e.preventDefault(); z.classList.add('on') }; z.ondragleave = () => z.classList.remove('on'); z.ondrop = e => { e.preventDefault(); z.classList.remove('on'); e.dataTransfer.files[0] && add(e.dataTransfer.files[0]) };
+}
+async function add(file) {
+  const b = $('#pick'); b.disabled = true; b.textContent = 'Надсилаємо…';
+  try {
+    let im; try { im = await createImageBitmap(file, { imageOrientation: 'from-image' }) } catch (e) { throw new Error('Цей файл не відкривається як фото. Підійдуть JPG, PNG або WebP') }
+    const k = Math.min(1, 2200 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    S = await api('upload', { image: c.toDataURL('image/jpeg', .85) }); draw(); toast('Фото додано. Читаємо показники');
+  } catch (e) { toast(e.message, true); if (b.isConnected) { b.disabled = false; b.textContent = 'Обрати або зробити фото' } }
+}
+
+/* ---- Лікар ---- */
+function doctor() {
+  if (V.review) return review(); const wait = p => S.analyses.filter(a => a.patient === p && a.status === 'на перевірці');
+  const pts = [...S.patients].sort((a, b) => wait(b.id).length - wait(a.id).length || a.name.localeCompare(b.name, 'uk')); if (!pts.some(p => p.id === V.p)) V.p = pts[0] && pts[0].id; const p = pts.find(x => x.id === V.p);
+  if (!p) return shell('<div class="panel"><h1>Пацієнтів ще немає</h1><p class="muted">Адміністратор призначить їх вам, і вони з’являться тут.</p></div>');
+  const reading = S.analyses.filter(a => a.patient === p.id && a.status === 'розпізнається').length;
+  shell(`<div class="doc"><nav aria-label="Пацієнти"><h2 style="margin:0 12px 10px">Пацієнти</h2><ul class="pts">${pts.map(x => { const n = wait(x.id).length, l = S.analyses.filter(a => a.patient === x.id && a.status === 'підтверджено').map(a => a.date).sort().pop(); return `<li><button data-p="${x.id}" aria-current="${x.id === p.id}"><span>${h(x.name)}<small>${l ? 'останній ' + day(l) : 'аналізів немає'}</small></span>${n ? `<span class="badge" aria-label="на перевірці: ${n}">${n}</span>` : ''}</button></li>` }).join('')}</ul></nav>
+  <div class="stack"><div><h1>${h(p.name)}</h1><p class="muted">${h(p.email)}</p></div>${reading ? `<p><span class="st reading">Читаємо нових фото: ${reading}</span></p>` : ''}
+  ${wait(p.id).map(a => { const it = S.items.filter(i => i.analysis === a.id), q = it.filter(i => i.doubt).length; return `<div class="item"><div><h3>${h(a.title || 'Новий аналіз')} від ${day(a.date)}</h3><p class="muted">Показників: ${it.length}${q ? ', нечітких: ' + q : ''}. Завантажено ${local(a.uploaded)}</p></div><span class="st review">Чекає на вас</span><button class="btn main" data-r="${a.id}">Перевірити</button></div>` }).join('')}
+  ${compare(p.id)}</div></div>`);
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { V.p = b.dataset.p; draw() }); document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { V.review = b.dataset.r; draw(); scrollTo(0, 0) }); bindCompare();
+}
+function review() {
+  const a = S.analyses.find(x => x.id === V.review), p = S.patients.find(x => x.id === a.patient), items = S.items.filter(i => i.analysis === a.id), first = a.status === 'на перевірці', num = v => v === '' ? '' : fmt(v).replace('−', '-');
+  const tr = i => `<tr data-id="${h(i.id)}" class="${i.doubt ? 'dbt' : ''}"><td><input data-f="name" aria-label="Показник" value="${h(i.name)}"${i.raw && i.raw !== i.name ? ` title="У бланку: ${h(i.raw)}"` : ''}></td><td class="v" style="width:104px"><input data-f="value" aria-label="Результат" value="${h(i.value)}"></td><td style="width:104px"><input data-f="unit" aria-label="Одиниця" value="${h(i.unit)}"></td><td style="width:80px"><input data-f="from" aria-label="Норма від" inputmode="decimal" value="${num(i.from)}"></td><td style="width:80px"><input data-f="to" aria-label="Норма до" inputmode="decimal" value="${num(i.to)}"></td><td class="x"><button type="button" aria-label="Прибрати рядок">×</button></td></tr>`;
+  shell(`<div class="stack"><div><button class="btn link" id="back">Назад до пацієнта</button><h1>${first ? 'Перевірка аналізу' : 'Виправлення аналізу'}</h1><p class="muted">Пацієнт: ${h(p.name)}${a.nameOnForm ? '. Імʼя в бланку: ' + h(a.nameOnForm) : ''}</p></div>
+  <div class="rev"><div class="ph">${a.photo ? '<p>Відкриваємо фото…</p>' : '<p>Для цього аналізу фото немає.</p>'}</div><form class="stack panel" id="rf"><div class="g3"><div><label for="rd">Дата аналізу</label><input type="date" id="rd" max="${S.today}" required value="${h(a.date)}"></div><div><label for="rt">Назва</label><input id="rt" value="${h(a.title)}"></div><div><label for="rl">Лабораторія</label><input id="rl" value="${h(a.lab)}"></div></div>
+  ${items.some(i => i.doubt) ? '<p class="small"><span class="st review">Жовті рядки</span> на фото видно нечітко, звірте їх у першу чергу.</p>' : ''}<div class="ed" style="overflow-x:auto"><table><thead><tr><th>Показник</th><th>Результат</th><th>Одиниця</th><th>Від</th><th>До</th><th></th></tr></thead><tbody id="tb">${items.map(tr).join('')}</tbody></table></div><div><button type="button" class="btn" id="plus">Додати рядок</button></div>
+  <div><label for="rc">Коментар для пацієнта</label><textarea id="rc" rows="3">${h(a.comment)}</textarea></div><div class="row"><button class="btn main" id="ok">${first ? 'Підтвердити аналіз' : 'Зберегти зміни'}</button>${first ? '<button type="button" class="btn" id="ret">Попросити нове фото</button>' : ''}</div></form></div></div>`);
+  if (a.photo) photo(a.id, $('.ph')); const leave = () => { V.review = null; draw() }; $('#back').onclick = leave;
+  const n = v => { const t = v.replace(/\s/g, '').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(t) ? +t : '' }, val = (r, f) => r.querySelector(`[data-f=${f}]`).value.trim();
+  const paint = r => r.classList.toggle('bad', !!flag({ num: n(val(r, 'value')), from: n(val(r, 'from')), to: n(val(r, 'to')) })); const tb = $('#tb'); [...tb.rows].forEach(paint); tb.oninput = e => paint(e.target.closest('tr')); tb.onclick = e => { if (e.target.closest('.x button')) e.target.closest('tr').remove() };
+  $('#plus').onclick = () => { tb.insertAdjacentHTML('beforeend', tr({ id: '', name: '', value: '', unit: '', from: '', to: '' })); tb.lastElementChild.querySelector('input').focus() };
+  $('#rf').onsubmit = async e => { e.preventDefault(); const list = [...tb.rows].map(r => ({ id: r.dataset.id, ...Object.fromEntries(['name', 'value', 'unit', 'from', 'to'].map(f => [f, val(r, f)])) })); if (await act($('#ok'), 'review', { id: a.id, date: $('#rd').value, title: $('#rt').value, lab: $('#rl').value, comment: $('#rc').value, items: list }, first ? 'Аналіз підтверджено' : 'Зміни збережено')) { V.p = a.patient; leave() } };
+  if (first) $('#ret').onclick = () => { const d = $('#dlg'); d.innerHTML = `<form class="stack" id="rr"><h2>Попросити нове фото</h2><div><label for="why">Що побачить пацієнт</label><textarea id="why" rows="3" required>Фото нечітке. Зробіть, будь ласка, знімок усього бланка при рівному світлі.</textarea></div><div class="row"><button class="btn main">Надіслати пацієнту</button><button type="button" class="btn" id="no">Скасувати</button></div></form>`; d.showModal(); $('#no').onclick = () => d.close(); $('#rr').onsubmit = async e => { e.preventDefault(); if (await act(e.submitter, 'return', { id: a.id, reason: $('#why').value }, 'Пацієнт побачить ваше прохання')) { d.close(); leave() } } };
+}
+
+/* ---- Адміністратор ---- */
+function admin() {
+  const docs = S.users.filter(u => u.role === 'лікар' && u.active), opt = v => `<option value="">Без лікаря</option>` + docs.map(d => `<option value="${d.id}" ${d.id === v ? 'selected' : ''}>${h(d.name)}</option>`).join(''), free = S.users.filter(u => u.role === 'пацієнт' && u.active && !u.doctor).length, ord = ['пацієнт', 'лікар', 'адміністратор'];
+  shell(`<div class="stack"><div><h1>Користувачі</h1><p class="muted">${free ? `Пацієнтів без лікаря: ${free}. ` : ''}Результати аналізів адміністратор не бачить.</p></div>
+  <form class="panel add" id="uf"><div><label for="un">Імʼя та прізвище</label><input id="un" required></div><div><label for="ue">Електронна пошта</label><input id="ue" type="email" required></div><div><label for="ur">Роль</label><select id="ur">${ord.map(r => `<option>${r}</option>`).join('')}</select></div><div id="udw"><label for="ud">Лікар</label><select id="ud">${opt('')}</select></div><button class="btn main">Додати</button></form>
+  <div class="tw"><table><thead><tr><th>Імʼя</th><th>Пошта</th><th>Роль</th><th>Лікар</th><th>Доступ</th></tr></thead><tbody>${[...S.users].sort((a, b) => ord.indexOf(a.role) - ord.indexOf(b.role) || a.name.localeCompare(b.name, 'uk')).map(u => `<tr${u.active ? '' : ' class="muted"'}><td><strong>${h(u.name)}</strong></td><td>${h(u.email)}</td><td>${h(u.role)}</td><td>${u.role === 'пацієнт' ? `<select data-d="${u.id}" aria-label="Лікар для ${h(u.name)}" style="min-width:170px">${opt(u.doctor)}</select>` : ''}</td><td>${u.id === S.me.id ? 'це ви' : `<label class="chk"><input type="checkbox" data-a="${u.id}" ${u.active ? 'checked' : ''}> ${u.active ? 'увімкнено' : 'вимкнено'}</label>`}</td></tr>`).join('')}</tbody></table></div></div>`);
+  $('#ur').onchange = () => $('#udw').style.visibility = $('#ur').value === 'пацієнт' ? '' : 'hidden';
+  $('#uf').onsubmit = async e => { e.preventDefault(); if (await act(e.submitter, 'user.add', { name: $('#un').value, email: $('#ue').value, role: $('#ur').value, doctor: $('#ud').value }, 'Користувача додано. Він може увійти за кодом із пошти')) draw() };
+  document.querySelectorAll('[data-d]').forEach(s => s.onchange = async () => { await act(s, 'user.assign', { id: s.dataset.d, doctor: s.value }, 'Лікаря призначено'); draw() }); document.querySelectorAll('[data-a]').forEach(c => c.onchange = async () => { await act(c, 'user.active', { id: c.dataset.a, on: c.checked }, c.checked ? 'Доступ увімкнено' : 'Доступ вимкнено'); draw() });
+}
+store.get() ? (app.innerHTML = '<main class="muted">Відкриваємо кабінет…</main>', open()) : login();
+</script>
+</body>
+</html>
